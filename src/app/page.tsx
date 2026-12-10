@@ -71,10 +71,10 @@ export default function HomePage() {
       />
 
       {/* Hero */}
-      <section className="container-page pt-10 pb-16 sm:pt-14 lg:pb-24">
+      <section className="container-page pt-6 pb-16 sm:pt-14 lg:pb-24">
         <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
-          <div data-reveal>
-            <Eyebrow>IT services · Tirupur to the world</Eyebrow>
+          <div data-reveal className="order-2 lg:order-none">
+            <Eyebrow>IT services · Tirupur, Tamil Nadu</Eyebrow>
             <h1 className="mt-6 font-display text-[2.6rem] font-semibold leading-[1.02] tracking-[-0.03em] text-balance-tight sm:text-6xl lg:text-[4.4rem]">
               Websites, apps,
               <br />
@@ -87,7 +87,7 @@ export default function HomePage() {
               {site.name} is a professional mobile and web development company
               in Tirupur — also your on-site partner for CCTV installation,
               server setup and server management. Serving Coimbatore,
-              Vellakovil, Erode and Kangayam, plus clients in the US &amp; UK.
+              Vellakovil, Erode and Kangayam.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <ButtonLink href="/contact">Get a free quote</ButtonLink>
@@ -110,7 +110,10 @@ export default function HomePage() {
             </dl>
           </div>
 
-          <div data-reveal className="relative mx-auto w-full max-w-lg lg:max-w-none">
+          <div
+            data-reveal
+            className="relative order-1 mx-auto w-full max-w-lg lg:order-none lg:max-w-none"
+          >
             <div className="relative overflow-hidden rounded-[2rem] bg-white shadow-[0_30px_80px_-40px_rgba(11,13,18,0.45)]">
               <Image
                 src="/images/hero-devices.jpg"
@@ -176,10 +179,6 @@ export default function HomePage() {
               {area.city}
             </span>
           ))}
-          <span className="flex items-center gap-2">
-            <span aria-hidden className="text-brand">✦</span>
-            US &amp; UK
-          </span>
         </div>
       </section>
 
