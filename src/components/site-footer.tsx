@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { serviceAreas, services, site } from "@/lib/site";
 
@@ -7,13 +8,8 @@ export function SiteFooter() {
       <div className="container-page py-16">
         <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
           <div>
-            <Link href="/" className="flex items-center gap-2.5">
-              <span className="grid size-10 place-items-center bg-brand text-sm font-extrabold text-black">
-                MS
-              </span>
-              <span className="font-display text-base font-bold uppercase tracking-wide">
-                MS Infotech Solution
-              </span>
+            <Link href="/" aria-label={site.name} className="inline-flex bg-white px-4 py-2 shadow-md">
+              <Image src="/images/logo.png" alt={site.name} width={677} height={581} className="h-12 w-auto" />
             </Link>
             <p className="mt-5 max-w-sm text-sm leading-6 text-cream/60">
               Website and mobile app development, CCTV installation and repair,
@@ -73,8 +69,15 @@ export function SiteFooter() {
                 </a>
               </li>
               <li>
-                {site.address.street}, {site.address.city},{" "}
-                {site.address.region} {site.address.postalCode}
+                <a
+                  href={site.mapsUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="transition-colors hover:text-amber"
+                >
+                  {site.address.street}, {site.address.city},{" "}
+                  {site.address.region} {site.address.postalCode}
+                </a>
               </li>
               <li>{site.hours}</li>
             </ul>

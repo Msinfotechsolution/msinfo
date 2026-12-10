@@ -177,6 +177,7 @@ export default function HomePage() {
 
       {/* ---------- HERO ---------- */}
       <section className="relative overflow-hidden bg-night text-cream">
+        {/* Layer 1: photo background + gradients */}
         <div aria-hidden className="absolute inset-0">
           <Image
             src="/images/hero-team.jpg"
@@ -190,15 +191,35 @@ export default function HomePage() {
           <div className="absolute inset-0 bg-gradient-to-t from-night via-transparent to-night/60" />
         </div>
 
+        {/* Layer 2: glow orbs, grid pattern, rings, diagonal accent */}
+        <div aria-hidden className="pointer-events-none absolute inset-0">
+          <div className="animate-orb-drift absolute -left-24 -top-24 size-80 rounded-full bg-brand/35 blur-3xl" />
+          <div className="animate-float-y-slow absolute right-[8%] top-16 size-64 rounded-full bg-amber/20 blur-3xl" />
+          <div className="absolute -bottom-24 right-1/3 size-72 rounded-full bg-brand/20 blur-3xl" />
+          <div className="absolute inset-y-0 right-[22%] hidden w-px bg-gradient-to-b from-transparent via-white/15 to-transparent lg:block" />
+          <div className="absolute inset-y-0 right-[26%] hidden w-px bg-gradient-to-b from-transparent via-white/10 to-transparent lg:block" />
+          <div className="absolute -right-8 top-1/3 hidden size-[420px] rounded-full border border-white/10 lg:block" />
+          <div className="absolute -right-16 top-1/3 hidden size-[420px] translate-y-10 rounded-full border border-dashed border-amber/25 lg:block" />
+          <div className="absolute -left-10 bottom-24 hidden size-24 rotate-12 border-2 border-amber/40 lg:block" />
+          <div className="absolute right-[5%] top-10 hidden -skew-x-12 bg-brand px-3 py-1 text-[10px] font-bold uppercase tracking-[0.25em] text-white lg:block">
+            Est. {site.foundingYear}
+          </div>
+          <div className="absolute right-6 top-24 hidden gap-1.5 lg:grid" aria-hidden>
+            {Array.from({ length: 12 }).map((_, i) => (
+              <span key={i} className="size-1.5 rounded-full bg-white/25" />
+            ))}
+          </div>
+        </div>
+
         <div className="container-page relative pb-28 pt-12 sm:pt-20 lg:pb-36 lg:pt-24">
           <div data-reveal className="max-w-2xl">
-            <p className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.24em] text-amber sm:text-xs">
-              <span aria-hidden>––</span> IT Software Solution · Tirupur
+            <p className="inline-flex items-center gap-2 bg-white/10 px-3.5 py-2 text-[11px] font-bold uppercase tracking-[0.24em] text-amber backdrop-blur sm:text-xs">
+              <span aria-hidden className="text-brand">––</span> IT Software Solution · Tirupur
             </p>
-            <h1 className="mt-5 font-display text-[2.6rem] font-extrabold uppercase leading-[1.05] tracking-tight text-balance-tight sm:text-6xl lg:text-[4.4rem]">
+            <h1 className="mt-6 font-display text-[2.6rem] font-extrabold uppercase leading-[1.05] tracking-tight text-balance-tight sm:text-6xl lg:text-[4.4rem]">
               Websites, Apps,
               <br />
-              CCTV <span className="text-brand">&amp;</span> Servers
+              CCTV <span className="bg-gradient-to-r from-brand to-amber bg-clip-text text-transparent">&amp; Servers</span>
             </h1>
             <p className="mt-6 max-w-xl text-base leading-7 text-cream/70 sm:text-lg sm:leading-8">
               {site.name} designs and builds mobile apps and websites,
@@ -207,15 +228,60 @@ export default function HomePage() {
               Kangayam.
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
-              <ButtonLink href="/services" variant="light" className="px-7">
+              <ButtonLink href="/services" variant="light" className="px-7 shadow-[0_14px_30px_-10px_rgba(255,106,0,0.65)]">
                 Discover More
               </ButtonLink>
               <Link
                 href="/contact"
-                className="inline-flex items-center justify-center gap-2 border border-cream/40 px-7 py-3.5 text-sm font-semibold uppercase tracking-wide text-cream transition-transform hover:-translate-y-0.5 hover:bg-white/10"
+                className="inline-flex items-center justify-center gap-2 border border-cream/40 bg-night/30 px-7 py-3.5 text-sm font-semibold uppercase tracking-wide text-cream backdrop-blur transition-transform hover:-translate-y-0.5 hover:bg-white/10"
               >
                 Take Service
               </Link>
+            </div>
+
+            {/* Trust row */}
+            <div className="mt-10 flex flex-wrap items-center gap-x-5 gap-y-3 text-xs text-cream/60 sm:text-sm">
+              <span className="flex items-center gap-1.5">
+                <span className="flex text-amber" aria-hidden>
+                  {Array.from({ length: 5 }).map((_, i) => (
+                    <StarIcon key={i} />
+                  ))}
+                </span>
+                Rated by local businesses
+              </span>
+              <span aria-hidden className="hidden size-1 rounded-full bg-brand sm:block" />
+              <span>Response within 1 working day</span>
+              <span aria-hidden className="hidden size-1 rounded-full bg-brand sm:block" />
+              <span>Free consultation</span>
+            </div>
+          </div>
+
+          {/* Layer 3: floating glass cards on the right (desktop) */}
+          <div aria-hidden className="pointer-events-none absolute right-6 top-24 hidden xl:block">
+            <div className="animate-float-y w-60 border border-white/15 bg-white/10 p-4 shadow-2xl backdrop-blur-md">
+              <p className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-cream/60">
+                Server monitoring <span className="flex items-center gap-1 text-mint"><span className="size-1.5 animate-pulse rounded-full bg-mint" />Live</span>
+              </p>
+              <p className="mt-2 font-display text-2xl font-extrabold text-cream">24/7 <span className="text-sm font-semibold text-amber">online</span></p>
+              <div className="mt-3 flex items-end gap-1">
+                {[35, 55, 40, 70, 52, 80, 64, 92].map((bar, i) => (
+                  <span key={i} style={{ height: `${bar * 0.32}px` }} className={`w-4 ${i % 3 === 0 ? "bg-amber" : "bg-brand/80"}`} />
+                ))}
+              </div>
+            </div>
+          </div>
+          <div aria-hidden className="pointer-events-none absolute bottom-40 right-16 hidden xl:block">
+            <div className="animate-float-y-slow flex w-64 items-center gap-3 border border-white/15 bg-night/70 p-4 shadow-2xl backdrop-blur-md">
+              <span className="grid size-11 shrink-0 place-items-center bg-amber text-black">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                  <path d="m12 3 7 3v5c0 4.4-3 8.3-7 9.5C8 19.3 5 15.4 5 11V6l7-3Z" />
+                  <path d="M9 11.8l2.2 2.2L15.5 9.5" />
+                </svg>
+              </span>
+              <span>
+                <span className="block font-display text-sm font-bold text-cream">Secure &amp; Managed</span>
+                <span className="block text-xs text-cream/60">Backups · CCTV · Support</span>
+              </span>
             </div>
           </div>
 

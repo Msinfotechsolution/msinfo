@@ -76,6 +76,14 @@ export default function ContactPage() {
                     {site.address.street}, {site.address.city},{" "}
                     {site.address.region} {site.address.postalCode}, India
                   </p>
+                  <a
+                    href={site.mapsUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="mt-2 inline-flex items-center gap-1.5 font-semibold text-amber hover:text-cream"
+                  >
+                    View on Google Maps →
+                  </a>
                 </li>
                 <li>
                   <p className="text-xs uppercase tracking-wider text-cream/40">

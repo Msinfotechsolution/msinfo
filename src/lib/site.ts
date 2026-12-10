@@ -12,12 +12,13 @@ export const site = {
   phoneHref: "tel:+919876543210",
   whatsapp: "919876543210",
   address: {
-    street: "Main Road",
-    city: "Tirupur",
+    street: "16/20 Perichipalayam, Thandampalayam (PO)",
+    city: "Erode",
     region: "Tamil Nadu",
-    postalCode: "641601",
+    postalCode: "638109",
     country: "IN",
   },
+  mapsUrl: "https://maps.app.goo.gl/ykSSnL1wN7XvrHmG6",
   hours: "Mon–Sat, 9:30 AM – 7:00 PM IST",
   foundingYear: 2016,
   socials: {
@@ -106,10 +107,10 @@ export const services: Service[] = [
 ];
 
 export const serviceAreas = [
-  { city: "Tirupur", note: "Head office & on-site support" },
+  { city: "Tirupur", note: "On-site support & installations" },
   { city: "Coimbatore", note: "Apps, websites & servers" },
   { city: "Vellakovil", note: "CCTV & IT support" },
-  { city: "Erode", note: "Web & app development" },
+  { city: "Erode", note: "Head office, web & app development" },
   { city: "Kangayam", note: "CCTV & on-site service" },
 ];
 
@@ -190,7 +191,7 @@ export const testimonials = [
 export const faqs = [
   {
     q: "Which areas do you serve?",
-    a: "We are based in Tirupur and provide on-site IT services across Coimbatore, Vellakovil, Erode and Kangayam. Website, mobile app and server projects are delivered remotely to clients across India, the US and the UK.",
+    a: "We are based in Erode (Perichipalayam) and provide on-site IT services across Tirupur, Coimbatore, Vellakovil, Erode and Kangayam. Website, mobile app and server projects are delivered remotely to clients across India, the US and the UK.",
   },
   {
     q: "How long does a website or mobile app take?",

@@ -63,7 +63,7 @@ export default function AboutPage() {
               A technology partner that picks up the phone.
             </h1>
             <p className="mt-6 text-lg leading-8 text-ink-soft">
-              We are a hands-on IT company based in Tirupur, working with shops,
+              We are a hands-on IT company based in Perichipalayam, Erode, working with shops,
               factories, schools and growing companies since {site.foundingYear}.
               Our work sits at the practical end of technology: websites that
               load fast, apps people actually use, cameras that keep recording,

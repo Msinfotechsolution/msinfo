@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -66,22 +67,22 @@ export function SiteHeader() {
           </div>
         </div>
         <div className="border-b border-white/10 bg-ink/95 backdrop-blur-md">
-        <div className="container-page flex h-16 items-center justify-between gap-4 sm:h-[72px]">
+        <div className="flex h-16 items-stretch justify-between gap-4 pl-0 pr-5 sm:h-[72px] sm:pr-6 lg:pr-10">
+          {/* Logo sticker: flush left edge, no margin, white plate */}
           <Link
             href="/"
             onClick={close}
-            className="flex min-w-0 items-center gap-2.5"
             aria-label={site.name}
+            className="relative -my-px flex shrink-0 items-center bg-white py-1.5 pl-3 pr-4 shadow-[6px_0_18px_rgba(0,0,0,0.35)] sm:pl-4 sm:pr-5"
           >
-            <span className="grid size-9 shrink-0 place-items-center bg-brand text-sm font-extrabold tracking-tight text-black sm:size-10">
-              MS
-            </span>
-            <span className="font-display text-[15px] font-bold uppercase leading-tight tracking-wide sm:text-base">
-              MS Infotech
-              <span className="block text-[10px] font-semibold tracking-[0.28em] text-amber">
-                Solution
-              </span>
-            </span>
+            <Image
+              src="/images/logo.png"
+              alt={site.name}
+              width={677}
+              height={581}
+              priority
+              className="h-9 w-auto sm:h-11"
+            />
           </Link>
 
           <nav aria-label="Primary" className="hidden items-center gap-6 lg:flex">
@@ -145,16 +146,14 @@ export function SiteHeader() {
             className="animate-drawer-in absolute inset-y-0 right-0 flex w-[86vw] max-w-sm flex-col overflow-y-auto bg-night text-cream shadow-2xl"
           >
             <div className="flex items-center justify-between gap-4 border-b border-white/10 px-5 py-4">
-              <span className="flex items-center gap-2.5">
-                <span className="grid size-9 place-items-center bg-brand text-sm font-extrabold text-black">
-                  MS
-                </span>
-                <span className="font-display text-[15px] font-bold uppercase leading-tight tracking-wide">
-                  MS Infotech
-                  <span className="block text-[10px] font-semibold tracking-[0.28em] text-amber">
-                    Solution
-                  </span>
-                </span>
+              <span className="flex shrink-0 items-center bg-white px-3 py-1.5 shadow-md">
+                <Image
+                  src="/images/logo.png"
+                  alt={site.name}
+                  width={677}
+                  height={581}
+                  className="h-9 w-auto"
+                />
               </span>
               <button
                 type="button"
