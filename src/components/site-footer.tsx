@@ -3,7 +3,7 @@ import { serviceAreas, services, site } from "@/lib/site";
 
 export function SiteFooter() {
   return (
-    <footer className="bg-ink text-cream">
+    <footer className="bg-gradient-to-b from-night to-night-2 text-cream">
       <div className="container-page py-16">
         <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
           <div>

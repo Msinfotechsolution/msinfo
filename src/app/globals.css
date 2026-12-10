@@ -1,18 +1,20 @@
 @import "tailwindcss";
 
 @theme {
-  --color-cream: #f7f4ee;
-  --color-cream-2: #efe9df;
-  --color-ink: #0b0d12;
-  --color-ink-soft: #3d4250;
-  --color-mint: #b8f2d4;
-  --color-mint-soft: #e3fbf0;
-  --color-lav: #d9ccff;
-  --color-lav-soft: #f0eaff;
-  --color-amber: #ffdf8a;
-  --color-amber-soft: #fff6dd;
-  --color-brand: #4f46e5;
-  --color-brand-dark: #3730a3;
+  --color-cream: #f6f8fc;
+  --color-cream-2: #e9eef8;
+  --color-ink: #081226;
+  --color-ink-soft: #45506b;
+  --color-mint: #2ee6a8;
+  --color-mint-soft: #ddf9ef;
+  --color-lav: #8b7bff;
+  --color-lav-soft: #ebe8ff;
+  --color-amber: #ffc44d;
+  --color-amber-soft: #ffefcf;
+  --color-brand: #6d28d9;
+  --color-brand-dark: #4c1d95;
+  --color-night: #0a1030;
+  --color-night-2: #121a45;
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-sora), var(--font-inter), sans-serif;
@@ -34,8 +36,54 @@
 
   ::selection {
     background-color: var(--color-mint);
-    color: var(--color-ink);
+    color: var(--color-night);
   }
+}
+
+/* Hero: floating badges, drifting orbs, marquee */
+@keyframes float-y {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+@keyframes orb-drift {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(26px, -18px) scale(1.08);
+  }
+}
+
+@keyframes marquee-x {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-float-y {
+  animation: float-y 5s ease-in-out infinite;
+}
+
+.animate-float-y-slow {
+  animation: float-y 7s ease-in-out infinite;
+}
+
+.animate-orb-drift {
+  animation: orb-drift 11s ease-in-out infinite;
+}
+
+.animate-marquee {
+  animation: marquee-x 26s linear infinite;
 }
 
 @utility container-page {
@@ -102,7 +150,11 @@
   }
 
   .animate-drawer-in,
-  .animate-scrim-in {
+  .animate-scrim-in,
+  .animate-float-y,
+  .animate-float-y-slow,
+  .animate-orb-drift,
+  .animate-marquee {
     animation: none;
   }
 }

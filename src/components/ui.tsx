@@ -124,19 +124,19 @@ export function CTASection() {
     <section className="container-page pb-20 sm:pb-24">
       <div
         data-reveal
-        className="relative overflow-hidden rounded-[2rem] bg-ink px-6 py-14 text-cream sm:rounded-[2.75rem] sm:px-12 sm:py-16 lg:px-16"
+        className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-night via-night-2 to-brand-dark px-6 py-14 text-cream sm:rounded-[2.75rem] sm:px-12 sm:py-16 lg:px-16"
       >
         <div
           aria-hidden
-          className="pointer-events-none absolute -right-20 -top-20 size-72 rounded-full bg-brand/40 blur-3xl"
+          className="animate-orb-drift pointer-events-none absolute -right-20 -top-20 size-72 rounded-full bg-violet-500/40 blur-3xl"
         />
         <div
           aria-hidden
-          className="pointer-events-none absolute -bottom-24 left-1/3 size-72 rounded-full bg-mint/20 blur-3xl"
+          className="pointer-events-none absolute -bottom-24 left-1/3 size-72 rounded-full bg-teal-400/25 blur-3xl"
         />
         <div className="relative flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-mint">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-teal-300">
               Free consultation
             </p>
             <h2 className="mt-4 font-display text-3xl font-semibold leading-[1.12] tracking-tight text-balance-tight sm:text-4xl">
