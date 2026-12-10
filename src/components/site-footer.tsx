@@ -3,26 +3,26 @@ import { serviceAreas, services, site } from "@/lib/site";
 
 export function SiteFooter() {
   return (
-    <footer className="bg-gradient-to-b from-night to-night-2 text-cream">
+    <footer className="bg-night text-cream">
       <div className="container-page py-16">
         <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
           <div>
             <Link href="/" className="flex items-center gap-2.5">
-              <span className="grid size-10 place-items-center rounded-xl bg-cream text-sm font-bold text-ink">
+              <span className="grid size-10 place-items-center bg-brand text-sm font-extrabold text-black">
                 MS
               </span>
-              <span className="font-display text-base font-semibold">
+              <span className="font-display text-base font-bold uppercase tracking-wide">
                 MS Infotech Solution
               </span>
             </Link>
             <p className="mt-5 max-w-sm text-sm leading-6 text-cream/60">
               Website and mobile app development, CCTV installation and repair,
-              server setup and management — for businesses in Tamil Nadu and
-              clients across the US &amp; UK.
+              server setup and management — serving Tirupur, Coimbatore,
+              Vellakovil, Erode and Kangayam.
             </p>
             <a
               href={`https://wa.me/${site.whatsapp}`}
-              className="mt-6 inline-flex items-center gap-2 rounded-full bg-mint px-5 py-2.5 text-sm font-medium text-ink transition-transform hover:-translate-y-0.5"
+              className="mt-6 inline-flex items-center gap-2 bg-brand px-5 py-2.5 text-sm font-semibold uppercase tracking-wide text-white transition-transform hover:-translate-y-0.5 hover:bg-brand-dark"
             >
               Chat on WhatsApp
             </a>
@@ -54,8 +54,6 @@ export function SiteFooter() {
               {serviceAreas.map((area) => (
                 <li key={area.city}>{area.city}</li>
               ))}
-              <li>United States</li>
-              <li>United Kingdom</li>
             </ul>
           </div>
 

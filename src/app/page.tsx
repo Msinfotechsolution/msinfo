@@ -3,8 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   ButtonLink,
-  CheckIcon,
   CTASection,
+  CheckIcon,
   SectionHeading,
   StarIcon,
 } from "@/components/ui";
@@ -14,42 +14,148 @@ import {
   serviceAreas,
   services,
   site,
-  stats,
   testimonials,
 } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Web, App, CCTV & Server Solutions in Tirupur & Coimbatore",
   description:
-    "MS Infotech Solution builds mobile apps and websites, installs and repairs CCTV, and sets up and manages servers for businesses in Tirupur, Coimbatore, Vellakovil, Erode, Kangayam and across the US & UK.",
+    "MS Infotech Solution builds mobile apps and websites, installs and repairs CCTV, and sets up and manages servers for businesses in Tirupur, Coimbatore, Vellakovil, Erode and Kangayam.",
   alternates: { canonical: "/" },
 };
 
-const toneClasses = {
-  mint: "bg-mint-soft",
-  lav: "bg-lav-soft",
-  amber: "bg-amber-soft",
-  ink: "bg-ink text-cream",
-} as const;
-
-const promises = [
+const aboutFeatures = [
   {
-    title: "One team, every layer",
-    text: "Design, development, cabling and servers handled in-house — no chasing multiple vendors.",
+    title: "Managed Tech Solution",
+    text: "Servers, websites and CCTV monitored and maintained for you, every single day.",
   },
   {
-    title: "Built mobile-first",
-    text: "Every website and app is designed for the phone first, then scaled up to desktop.",
-  },
-  {
-    title: "Local support, global clients",
-    text: "On-site engineers across western Tamil Nadu and remote support for US & UK time zones.",
-  },
-  {
-    title: "Fixed quotes, clear timelines",
-    text: "You approve a scoped plan and price before work starts. No surprise invoices.",
+    title: "IT Consulting Solution",
+    text: "Honest advice on the right software, hardware and security for your budget.",
   },
 ];
+
+const aboutPoints = [
+  "One team for design, development, CCTV and servers",
+  "On-site engineers in Tirupur, Coimbatore, Vellakovil, Erode & Kangayam",
+  "Fixed quotes and clear timelines before work starts",
+];
+
+const whyFeatures = [
+  {
+    icon: "cpu",
+    title: "Executing the Right Strategies with Precision",
+    text: "Every project starts with a scoped plan, fixed quote and milestone timeline — no surprises later.",
+  },
+  {
+    icon: "shield",
+    title: "Smooth Solutions for Your Tech Troubles",
+    text: "CCTV repairs, server issues or a slow website — one WhatsApp message and we are on it.",
+  },
+];
+
+function PhoneMini() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden>
+      <path
+        d="M6.5 3.5h2l1.5 4-2 1.5a12 12 0 0 0 5.5 5.5l1.5-2 4 1.5v2c0 1.1-.9 2-2 2A16.5 16.5 0 0 1 4.5 5.5c0-1.1.9-2 2-2Z"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function TrophyIcon() {
+  return (
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden>
+      <path
+        d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M7 6H4a1 1 0 0 0-1 1c0 2.2 1.8 4 4 4M17 6h3a1 1 0 0 1 1 1c0 2.2-1.8 4-4 4"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+function ServiceBadge({ slug }: { slug: string }) {
+  const common = {
+    width: 22,
+    height: 22,
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: 1.8,
+    strokeLinecap: "round" as const,
+    strokeLinejoin: "round" as const,
+    "aria-hidden": true,
+  };
+  if (slug === "mobile-app-development") {
+    return (
+      <svg {...common}>
+        <rect x="7" y="2.5" width="10" height="19" rx="2.5" />
+        <path d="M11 18.5h2" />
+      </svg>
+    );
+  }
+  if (slug === "website-development") {
+    return (
+      <svg {...common}>
+        <circle cx="12" cy="12" r="8.5" />
+        <path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.2 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.2-3.6-8.5s1.2-6.2 3.6-8.5Z" />
+      </svg>
+    );
+  }
+  if (slug === "cctv-installation-repair") {
+    return (
+      <svg {...common}>
+        <path d="M3 8.5 14 5v9L3 10.5v-2Z" />
+        <path d="M14 9.5 20 6v12l-6-3.5" />
+      </svg>
+    );
+  }
+  return (
+    <svg {...common}>
+      <rect x="3.5" y="4" width="17" height="6.5" rx="1.5" />
+      <rect x="3.5" y="13.5" width="17" height="6.5" rx="1.5" />
+      <path d="M7 7.2h.01M7 16.7h.01" />
+    </svg>
+  );
+}
+
+function WhyIcon({ icon }: { icon: string }) {
+  const common = {
+    width: 20,
+    height: 20,
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: 1.8,
+    strokeLinecap: "round" as const,
+    strokeLinejoin: "round" as const,
+    "aria-hidden": true,
+  };
+  return icon === "cpu" ? (
+    <svg {...common}>
+      <rect x="6" y="6" width="12" height="12" rx="1.5" />
+      <rect x="9.5" y="9.5" width="5" height="5" rx="1" />
+      <path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3" />
+    </svg>
+  ) : (
+    <svg {...common}>
+      <path d="M12 3l7 3v5c0 4.4-3 8.3-7 9.5C8 19.3 5 15.4 5 11V6l7-3Z" />
+      <path d="M9 11.8l2.2 2.2L15.5 9.5" />
+    </svg>
+  );
+}
 
 export default function HomePage() {
   const faqJsonLd = {
@@ -69,335 +175,394 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
 
-      {/* Hero */}
+      {/* ---------- HERO ---------- */}
       <section className="relative overflow-hidden bg-night text-cream">
-        {/* Ambient glows */}
-        <div
-          aria-hidden
-          className="animate-orb-drift pointer-events-none absolute -left-32 -top-32 size-[26rem] rounded-full bg-violet-600/35 blur-3xl"
-        />
-        <div
-          aria-hidden
-          className="animate-float-y-slow pointer-events-none absolute -right-24 top-1/3 size-[22rem] rounded-full bg-teal-400/25 blur-3xl"
-        />
-        <div
-          aria-hidden
-          className="pointer-events-none absolute -bottom-40 left-1/3 size-[20rem] rounded-full bg-amber-400/15 blur-3xl"
-        />
-        <div className="container-page relative pt-8 pb-16 sm:pt-16 lg:pb-24">
-          <div className="grid items-center gap-12 lg:grid-cols-[1.02fr_0.98fr] lg:gap-14">
-            {/* Image first on mobile, right side on desktop */}
-            <div
-              data-reveal
-              className="relative order-1 mx-auto w-full max-w-lg lg:order-2 lg:max-w-none"
-            >
-              <div
-                aria-hidden
-                className="absolute -inset-6 rounded-[3rem] bg-gradient-to-tr from-violet-600/30 via-teal-400/20 to-amber-400/20 blur-2xl"
-              />
-              <div className="relative overflow-hidden rounded-[2rem] bg-night-2 shadow-[0_40px_90px_-30px_rgba(0,0,0,0.7)] ring-1 ring-white/10">
-                <Image
-                  src="/images/hero-dashboard.jpg"
-                  alt="Laptop and smartphone showing a modern analytics dashboard"
-                  width={1184}
-                  height={880}
-                  priority
-                  sizes="(max-width: 1024px) 90vw, 46vw"
-                  className="h-auto w-full object-cover"
-                />
-              </div>
+        <div aria-hidden className="absolute inset-0">
+          <Image
+            src="/images/hero-team.jpg"
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-center opacity-45"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-night via-night/85 to-night/40" />
+          <div className="absolute inset-0 bg-gradient-to-t from-night via-transparent to-night/60" />
+        </div>
 
-              <div className="animate-float-y absolute -left-2 top-5 rounded-2xl bg-white px-4 py-3 shadow-2xl ring-1 ring-ink/5 sm:-left-6">
-                <p className="text-[11px] font-medium uppercase tracking-wider text-ink-soft">
-                  Website speed
-                </p>
-                <p className="mt-1 font-display text-xl font-semibold text-ink">
-                  98<span className="text-sm font-normal text-ink-soft">/100</span>
-                </p>
-              </div>
-
-              <div className="animate-float-y-slow absolute -right-2 bottom-10 rounded-2xl bg-mint px-4 py-3 shadow-2xl sm:-right-5">
-                <p className="text-[11px] font-medium uppercase tracking-wider text-night/60">
-                  CCTV uptime
-                </p>
-                <p className="mt-1 font-display text-xl font-semibold text-night">
-                  24/7
-                </p>
-              </div>
-
-              <div className="animate-float-y absolute -bottom-5 left-5 flex items-center gap-3 rounded-2xl bg-white px-4 py-3 shadow-2xl ring-1 ring-ink/5 sm:left-8">
-                <span className="grid size-9 place-items-center rounded-full bg-amber text-night">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden>
-                    <path
-                      d="M12 3l7 3v5c0 4.4-3 8.3-7 9.5C8 19.3 5 15.4 5 11V6l7-3Z"
-                      stroke="currentColor"
-                      strokeWidth="1.8"
-                      strokeLinejoin="round"
-                    />
-                    <path
-                      d="M9 11.5l2 2 4-4"
-                      stroke="currentColor"
-                      strokeWidth="1.8"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                </span>
-                <div>
-                  <p className="text-sm font-semibold text-ink">
-                    Managed &amp; monitored
-                  </p>
-                  <p className="text-[11px] text-ink-soft">
-                    Backups · Security · Support
-                  </p>
-                </div>
-              </div>
+        <div className="container-page relative pb-28 pt-12 sm:pt-20 lg:pb-36 lg:pt-24">
+          <div data-reveal className="max-w-2xl">
+            <p className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.24em] text-amber sm:text-xs">
+              <span aria-hidden>––</span> IT Software Solution · Tirupur
+            </p>
+            <h1 className="mt-5 font-display text-[2.6rem] font-extrabold uppercase leading-[1.05] tracking-tight text-balance-tight sm:text-6xl lg:text-[4.4rem]">
+              Websites, Apps,
+              <br />
+              CCTV <span className="text-brand">&amp;</span> Servers
+            </h1>
+            <p className="mt-6 max-w-xl text-base leading-7 text-cream/70 sm:text-lg sm:leading-8">
+              {site.name} designs and builds mobile apps and websites,
+              installs CCTV and manages the servers your business runs on —
+              on-site across Tirupur, Coimbatore, Vellakovil, Erode and
+              Kangayam.
+            </p>
+            <div className="mt-9 flex flex-wrap gap-3">
+              <ButtonLink href="/services" variant="light" className="px-7">
+                Discover More
+              </ButtonLink>
+              <Link
+                href="/contact"
+                className="inline-flex items-center justify-center gap-2 border border-cream/40 px-7 py-3.5 text-sm font-semibold uppercase tracking-wide text-cream transition-transform hover:-translate-y-0.5 hover:bg-white/10"
+              >
+                Take Service
+              </Link>
             </div>
+          </div>
 
-            <div data-reveal className="order-2 lg:order-1">
-              <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-cream/85 backdrop-blur">
-                <span className="size-1.5 rounded-full bg-mint" />
-                IT services · Tirupur, Tamil Nadu
-              </span>
-              <h1 className="mt-6 font-display text-[2.65rem] font-semibold leading-[1.02] tracking-[-0.03em] text-balance-tight sm:text-6xl lg:text-[4.3rem]">
-                Websites, apps,
-                <br />
-                CCTV &amp; servers.
-                <span className="mt-2 block bg-gradient-to-r from-mint via-teal-300 to-amber bg-clip-text text-transparent">
-                  Built right the first time.
-                </span>
-              </h1>
-              <p className="mt-6 max-w-xl text-base leading-7 text-cream/65 sm:text-lg sm:leading-8">
-                {site.name} is a professional mobile and web development
-                company in Tirupur — also your on-site partner for CCTV
-                installation, server setup and server management. Serving
-                Coimbatore, Vellakovil, Erode and Kangayam.
+          {/* Orange stat boxes overlapping the hero bottom edge */}
+          <div
+            data-reveal
+            className="absolute inset-x-5 bottom-0 grid translate-y-1/2 grid-cols-2 gap-0 sm:left-auto sm:right-auto sm:mx-auto sm:max-w-md lg:max-w-lg"
+            style={{ marginInline: "auto" }}
+          >
+            <div className="bg-brand px-5 py-5 text-black sm:px-7">
+              <p className="font-display text-2xl font-extrabold sm:text-4xl">250+</p>
+              <p className="mt-1 text-[11px] font-semibold uppercase tracking-wider text-black/70 sm:text-xs">
+                Projects Delivered
               </p>
-              <div className="mt-8 flex flex-wrap gap-3">
-                <ButtonLink href="/contact" variant="light">
-                  Get a free quote
-                </ButtonLink>
-                <Link
-                  href="/services"
-                  className="inline-flex items-center justify-center gap-2 rounded-full border border-white/25 px-6 py-3.5 text-sm font-semibold text-cream transition-transform hover:-translate-y-0.5 hover:bg-white/10"
-                >
-                  Explore services
-                  <span aria-hidden>→</span>
-                </Link>
-              </div>
-
-              <dl className="mt-10 grid max-w-lg grid-cols-2 gap-x-6 gap-y-6 border-t border-white/10 pt-8 sm:grid-cols-4">
-                {stats.map((stat) => (
-                  <div key={stat.label}>
-                    <dt className="font-display text-2xl font-semibold text-cream sm:text-3xl">
-                      {stat.value}
-                    </dt>
-                    <dd className="mt-1 text-xs leading-5 text-cream/50">
-                      {stat.label}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
+            </div>
+            <div className="bg-amber px-5 py-5 text-black sm:px-7">
+              <p className="font-display text-2xl font-extrabold sm:text-4xl">100%</p>
+              <p className="mt-1 text-[11px] font-semibold uppercase tracking-wider text-black/70 sm:text-xs">
+                Client Satisfaction
+              </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* City marquee */}
-      <section className="overflow-hidden bg-night py-5 text-cream">
-        <div className="animate-marquee flex w-max items-center gap-10 pr-10 text-xs font-semibold uppercase tracking-[0.2em] text-cream/70 sm:text-sm">
-          {[...serviceAreas, ...serviceAreas].map((area, index) => (
-            <span key={`${area.city}-${index}`} className="flex items-center gap-10">
-              <span>{area.city}</span>
-              <span aria-hidden className="text-mint">
-                ✦
-              </span>
-            </span>
-          ))}
-          <span className="flex items-center gap-10 text-cream/40">
-            <span>On-site across western Tamil Nadu</span>
-            <span aria-hidden className="text-amber">
-              ✦
-            </span>
-          </span>
-        </div>
-      </section>
-
-      {/* Services */}
-      <section id="services" className="container-page py-20 sm:py-24">
-        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <SectionHeading
-            eyebrow="What we do"
-            title={
-              <>
-                Four services.
-                <br className="hidden sm:block" /> One reliable partner.
-              </>
-            }
-            intro="From the first pixel of a website to the server rack in your office, MS Infotech Solution covers the technology your business runs on."
-          />
-          <ButtonLink href="/services" variant="outline" className="shrink-0">
-            All services
-          </ButtonLink>
-        </div>
-
-        <div className="mt-12 grid gap-5 sm:grid-cols-2">
-          {services.map((service, index) => (
-            <Link
-              key={service.slug}
-              href={`/services#${service.slug}`}
-              data-reveal
-              className={`group relative flex flex-col overflow-hidden rounded-[1.75rem] p-6 transition-transform duration-300 hover:-translate-y-1 sm:p-8 ${toneClasses[service.tone]}`}
-            >
-              <div className="flex items-start justify-between gap-4">
-                <div>
-                  <p
-                    className={`text-[11px] font-semibold uppercase tracking-[0.16em] ${
-                      service.tone === "ink" ? "text-mint" : "text-ink/50"
-                    }`}
-                  >
-                    0{index + 1} — {service.short}
-                  </p>
-                  <h3 className="mt-3 font-display text-2xl font-semibold tracking-tight sm:text-[1.7rem]">
-                    {service.title}
-                  </h3>
-                </div>
-                <span
-                  className={`grid size-10 shrink-0 place-items-center rounded-full transition-transform duration-300 group-hover:rotate-45 ${
-                    service.tone === "ink"
-                      ? "bg-cream text-ink"
-                      : "bg-white text-ink"
-                  }`}
-                >
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden>
-                    <path
-                      d="M7 17L17 7M9 7h8v8"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                </span>
-              </div>
-
-              <p
-                className={`mt-4 max-w-md text-sm leading-6 ${
-                  service.tone === "ink" ? "text-cream/65" : "text-ink-soft"
-                }`}
-              >
-                {service.description}
+      {/* ---------- ABOUT ---------- */}
+      <section className="overflow-hidden bg-cream pb-20 pt-28 sm:pt-32">
+        <div className="container-page grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+          <div data-reveal className="relative mx-auto w-full max-w-xl">
+            <div
+              aria-hidden
+              className="absolute -bottom-5 -left-5 size-44 bg-amber sm:size-56"
+            />
+            <div className="relative overflow-hidden shadow-2xl">
+              <Image
+                src="/images/team-work.jpg"
+                alt="MS Infotech team working together around laptops and monitors in the office"
+                width={1184}
+                height={880}
+                sizes="(max-width: 1024px) 90vw, 46vw"
+                className="h-auto w-full object-cover"
+              />
+            </div>
+            <div className="absolute -right-2 top-6 bg-ink px-4 py-3 text-cream shadow-xl sm:-right-5">
+              <p className="font-display text-lg font-bold text-amber">10+ Years</p>
+              <p className="text-[11px] uppercase tracking-wider text-cream/60">
+                Of Experience
               </p>
+            </div>
+          </div>
 
-              <div className="relative mt-6 overflow-hidden rounded-2xl">
-                <Image
-                  src={service.image}
-                  alt={service.imageAlt}
-                  width={1184}
-                  height={880}
-                  sizes="(max-width: 640px) 90vw, 45vw"
-                  className="h-44 w-full object-cover transition-transform duration-500 group-hover:scale-[1.04] sm:h-52"
-                />
-              </div>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      {/* Why us */}
-      <section className="container-page pb-20 sm:pb-24">
-        <div className="grid gap-10 rounded-[2rem] bg-white p-7 ring-1 ring-ink/5 sm:rounded-[2.75rem] sm:p-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
           <div data-reveal>
             <SectionHeading
-              eyebrow="Why MS Infotech"
-              title="Technology that works on day one — and on day one thousand."
-              intro="We keep the process simple: understand your business, design for your customers, build it properly, then maintain what we built."
+              eyebrow="About Us"
+              title="Provide the Best Easy Solution for Your IT Problem"
+              intro="From the first pixel of a website to the camera on your factory wall, MS Infotech Solution handles the complete technology stack of your business — designed, built, installed and maintained by one accountable team."
             />
-            <ButtonLink href="/about" className="mt-8">
-              Meet the company
+
+            <div className="mt-8 grid gap-6 sm:grid-cols-2">
+              {aboutFeatures.map((feature) => (
+                <div key={feature.title} className="flex gap-3.5">
+                  <span className="grid size-11 shrink-0 place-items-center rounded-full bg-ink text-amber">
+                    <CheckIcon />
+                  </span>
+                  <div>
+                    <h3 className="font-display text-base font-bold">{feature.title}</h3>
+                    <p className="mt-1.5 text-sm leading-6 text-ink-soft">{feature.text}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <ul className="mt-7 space-y-2.5">
+              {aboutPoints.map((point) => (
+                <li key={point} className="flex items-start gap-2.5 text-sm text-ink-soft">
+                  <span className="mt-0.5 text-brand">
+                    <CheckIcon />
+                  </span>
+                  {point}
+                </li>
+              ))}
+            </ul>
+
+            <div className="mt-9 flex flex-col gap-4 border-t border-ink/10 pt-7 sm:flex-row sm:items-center">
+              <a href={site.phoneHref} className="flex items-center gap-3">
+                <span className="grid size-12 shrink-0 place-items-center bg-brand text-white">
+                  <PhoneMini />
+                </span>
+                <span>
+                  <span className="block text-xs uppercase tracking-wider text-ink-soft">
+                    Call us anytime
+                  </span>
+                  <span className="block font-display text-base font-bold">{site.phone}</span>
+                </span>
+              </a>
+              <div className="flex items-center gap-3 sm:ml-2">
+                <span className="grid size-12 shrink-0 place-items-center bg-amber text-black">
+                  <TrophyIcon />
+                </span>
+                <span className="font-display text-sm font-bold leading-5">
+                  Trusted IT Partner
+                  <span className="block text-xs font-medium text-ink-soft">
+                    Since {site.foundingYear}
+                  </span>
+                </span>
+              </div>
+              <ButtonLink href="/about" className="sm:ml-auto">
+                Discover More
+              </ButtonLink>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ---------- SERVICES ---------- */}
+      <section id="services" className="bg-night py-20 text-cream sm:py-24">
+        <div className="container-page">
+          <SectionHeading
+            eyebrow="Services"
+            title="Services We're Providing to Our Customers"
+            align="center"
+            dark
+          />
+
+          <div className="mt-14 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
+            {services.map((service) => (
+              <Link
+                key={service.slug}
+                href={`/services#${service.slug}`}
+                data-reveal
+                className="group relative flex flex-col bg-night-2 ring-1 ring-white/10 transition-transform duration-300 hover:-translate-y-1.5"
+              >
+                <div className="overflow-hidden">
+                  <Image
+                    src={service.image}
+                    alt={service.imageAlt}
+                    width={1184}
+                    height={880}
+                    sizes="(max-width: 640px) 90vw, (max-width: 1280px) 45vw, 22vw"
+                    className="h-44 w-full object-cover transition-transform duration-500 group-hover:scale-[1.05]"
+                  />
+                </div>
+                <span className="absolute left-1/2 top-44 grid size-12 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-amber text-black shadow-lg ring-4 ring-night-2">
+                  <ServiceBadge slug={service.slug} />
+                </span>
+                <div className="flex flex-1 flex-col px-6 pb-14 pt-11 text-center">
+                  <h3 className="font-display text-lg font-bold uppercase tracking-wide">
+                    {service.title}
+                  </h3>
+                  <p className="mt-2.5 text-sm leading-6 text-cream/60">
+                    {service.short}
+                  </p>
+                </div>
+                <span
+                  aria-hidden
+                  className="absolute bottom-0 right-0 grid size-10 place-items-center bg-brand text-xl font-light text-white transition-colors group-hover:bg-amber group-hover:text-black"
+                >
+                  +
+                </span>
+              </Link>
+            ))}
+          </div>
+
+          <p data-reveal className="mt-10 text-center">
+            <ButtonLink href="/services" variant="light">
+              All Services
+            </ButtonLink>
+          </p>
+        </div>
+      </section>
+
+      {/* ---------- WHY CHOOSE US ---------- */}
+      <section className="relative overflow-hidden bg-night">
+        <div
+          aria-hidden
+          className="absolute inset-y-0 left-0 hidden w-[57%] bg-cream lg:block"
+        />
+        <div className="container-page relative grid lg:grid-cols-2">
+          <div data-reveal className="bg-cream py-16 pr-0 sm:py-20 lg:py-24 lg:pr-14">
+            <SectionHeading
+              eyebrow="Why Choose Us"
+              title="Why You Should Choose Our Technology Company?"
+              intro="One accountable team for your website, app, cameras and servers — so nothing falls between vendors when something goes wrong."
+            />
+
+            <div className="mt-10 space-y-4">
+              {whyFeatures.map((feature) => (
+                <Link
+                  key={feature.title}
+                  href="/contact"
+                  className="group flex items-center gap-4 border border-ink/10 bg-white p-4 transition-colors hover:border-brand/40 sm:p-5"
+                >
+                  <span className="grid size-12 shrink-0 place-items-center rounded-full bg-brand text-white">
+                    <WhyIcon icon={feature.icon} />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block font-display text-sm font-bold leading-5 sm:text-base">
+                      {feature.title}
+                    </span>
+                    <span className="mt-1 block text-sm leading-6 text-ink-soft">
+                      {feature.text}
+                    </span>
+                  </span>
+                  <span
+                    aria-hidden
+                    className="grid size-9 shrink-0 place-items-center rounded-full border border-brand text-brand transition-all group-hover:bg-brand group-hover:text-white"
+                  >
+                    →
+                  </span>
+                </Link>
+              ))}
+            </div>
+
+            <ButtonLink href="/contact" className="mt-9">
+              Get In Touch
             </ButtonLink>
           </div>
-          <div className="grid gap-4 sm:grid-cols-2">
-            {promises.map((promise) => (
-              <div
-                key={promise.title}
+
+          <div className="relative min-h-72 lg:min-h-full">
+            <div
+              aria-hidden
+              className="absolute inset-y-0 left-0 z-10 hidden w-9 -skew-x-12 bg-brand lg:block"
+              style={{ transformOrigin: "center" }}
+            />
+            <Image
+              src="/images/why-us-team.jpg"
+              alt="MS Infotech team members reviewing work together on a laptop"
+              fill
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              className="absolute inset-0 h-full w-full object-cover"
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* ---------- TESTIMONIALS ---------- */}
+      <section className="bg-cream py-20 sm:py-24">
+        <div className="container-page">
+          <SectionHeading
+            eyebrow="Testimonial"
+            title="What Customers Are Saying?"
+            align="center"
+          />
+          <div className="mt-14 grid gap-6 md:grid-cols-3">
+            {testimonials.map((item) => (
+              <figure
+                key={item.name}
                 data-reveal
-                className="rounded-2xl bg-cream p-5"
+                className="relative flex flex-col justify-between border border-ink/10 bg-white p-7 shadow-[0_18px_40px_-24px_rgba(20,19,17,0.35)]"
               >
-                <span className="grid size-8 place-items-center rounded-full bg-ink text-cream">
-                  <CheckIcon />
+                <div>
+                  <div className="flex gap-0.5 text-amber">
+                    {Array.from({ length: 5 }).map((_, index) => (
+                      <StarIcon key={index} />
+                    ))}
+                  </div>
+                  <blockquote className="mt-4 text-sm leading-6 text-ink-soft">
+                    “{item.quote}”
+                  </blockquote>
+                </div>
+                <figcaption className="mt-7 flex items-center gap-3">
+                  <span className="grid size-11 place-items-center rounded-full bg-amber font-display text-sm font-bold text-black">
+                    {item.name.charAt(0)}
+                  </span>
+                  <span>
+                    <span className="block font-display text-sm font-bold">{item.name}</span>
+                    <span className="block text-xs text-ink-soft">{item.role}</span>
+                  </span>
+                </figcaption>
+                <span
+                  aria-hidden
+                  className="absolute bottom-5 right-6 font-display text-4xl font-bold leading-none text-brand/25"
+                >
+                  ”
                 </span>
-                <h3 className="mt-4 font-semibold">{promise.title}</h3>
-                <p className="mt-2 text-sm leading-6 text-ink-soft">
-                  {promise.text}
-                </p>
-              </div>
+              </figure>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Projects */}
-      <section className="container-page pb-20 sm:pb-24">
-        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+      {/* ---------- PROJECTS ---------- */}
+      <section className="bg-white py-20 sm:py-24">
+        <div className="container-page">
           <SectionHeading
-            eyebrow="Recent work"
-            title="Projects we have shipped"
-            intro="A snapshot of websites, apps, surveillance systems and servers delivered for local and international clients."
+            eyebrow="Latest Project"
+            title="Our Recently Completed Latest Projects"
+            align="center"
           />
-          <ButtonLink href="/projects" variant="outline" className="shrink-0">
-            View all projects
-          </ButtonLink>
-        </div>
-
-        <div className="mt-12 grid gap-5 sm:grid-cols-2">
-          {projects.slice(0, 2).map((project) => (
-            <Link
-              key={project.title}
-              href="/projects"
-              data-reveal
-              className="group overflow-hidden rounded-[1.75rem] bg-white ring-1 ring-ink/5 transition-transform duration-300 hover:-translate-y-1"
-            >
-              <div className="overflow-hidden">
-                <Image
-                  src={project.image}
-                  alt={project.imageAlt}
-                  width={1184}
-                  height={880}
-                  sizes="(max-width: 640px) 90vw, 45vw"
-                  className="h-60 w-full object-cover transition-transform duration-500 group-hover:scale-[1.04] sm:h-72"
-                />
-              </div>
-              <div className="p-6">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-brand">
-                  {project.category}
-                </p>
-                <h3 className="mt-2 font-display text-xl font-semibold">
-                  {project.title}
-                </h3>
-                <p className="mt-2 text-sm leading-6 text-ink-soft">
-                  {project.summary}
-                </p>
-              </div>
-            </Link>
-          ))}
+          <div className="relative mt-14">
+            <div
+              aria-hidden
+              className="absolute -left-3 -top-3 hidden size-40 bg-amber sm:block lg:-left-5 lg:-top-5"
+            />
+            <div className="relative grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
+              {projects.map((project) => (
+                <Link
+                  key={project.title}
+                  href="/projects"
+                  data-reveal
+                  className="group overflow-hidden border border-ink/10 bg-cream transition-transform duration-300 hover:-translate-y-1.5"
+                >
+                  <div className="overflow-hidden">
+                    <Image
+                      src={project.image}
+                      alt={project.imageAlt}
+                      width={1184}
+                      height={880}
+                      sizes="(max-width: 640px) 90vw, (max-width: 1280px) 45vw, 22vw"
+                      className="h-48 w-full object-cover transition-transform duration-500 group-hover:scale-[1.06]"
+                    />
+                  </div>
+                  <div className="p-5">
+                    <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-brand">
+                      {project.category}
+                    </p>
+                    <h3 className="mt-2 font-display text-lg font-bold leading-snug">
+                      {project.title}
+                    </h3>
+                    <p className="mt-2 text-sm leading-6 text-ink-soft">{project.summary}</p>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+          <p data-reveal className="mt-10 text-center">
+            <ButtonLink href="/projects" variant="outline">
+              View All Projects
+            </ButtonLink>
+          </p>
         </div>
       </section>
 
-      {/* Service areas */}
-      <section className="container-page pb-20 sm:pb-24">
-        <div className="grid gap-10 rounded-[2rem] bg-lav-soft p-7 sm:rounded-[2.75rem] sm:p-12 lg:grid-cols-2 lg:gap-16">
+      {/* ---------- SERVICE AREAS ---------- */}
+      <section className="bg-cream py-20 sm:py-24">
+        <div className="container-page grid gap-10 lg:grid-cols-2 lg:gap-16">
           <div data-reveal>
             <SectionHeading
-              eyebrow="Where we work"
-              title="Local to Tirupur. Available across Tamil Nadu and the world."
+              eyebrow="Where We Work"
+              title="Local to Tirupur. On-site across western Tamil Nadu."
               intro="Our engineers reach you on-site in under an hour across Tirupur, Coimbatore, Vellakovil, Erode and Kangayam. Web, app and server projects are delivered remotely anywhere."
             />
             <div className="mt-8 flex flex-wrap gap-3">
-              <ButtonLink href="/contact">Book an on-site visit</ButtonLink>
+              <ButtonLink href="/contact">Book an On-Site Visit</ButtonLink>
               <a
                 href={site.phoneHref}
-                className="inline-flex items-center rounded-full border border-ink/20 px-6 py-3.5 text-sm font-semibold hover:bg-white/60"
+                className="inline-flex items-center border border-ink/25 px-6 py-3.5 text-sm font-semibold uppercase tracking-wide transition-colors hover:bg-ink/5"
               >
                 Call {site.phone}
               </a>
@@ -409,14 +574,14 @@ export default function HomePage() {
               <li
                 key={area.city}
                 data-reveal
-                className="flex items-center justify-between gap-4 rounded-2xl bg-white/80 px-5 py-4 ring-1 ring-ink/5"
+                className="flex items-center justify-between gap-4 border border-ink/10 bg-white px-5 py-4"
               >
                 <div className="flex items-center gap-4">
-                  <span className="font-display text-sm font-semibold text-ink/35">
+                  <span className="font-display text-sm font-bold text-brand">
                     0{index + 1}
                   </span>
                   <div>
-                    <p className="font-semibold">{area.city}</p>
+                    <p className="font-display font-bold">{area.city}</p>
                     <p className="text-xs text-ink-soft">{area.note}</p>
                   </div>
                 </div>
@@ -425,81 +590,24 @@ export default function HomePage() {
                 </span>
               </li>
             ))}
-            <li
-              data-reveal
-              className="flex items-center justify-between gap-4 rounded-2xl bg-ink px-5 py-4 text-cream"
-            >
-              <div className="flex items-center gap-4">
-                <span className="font-display text-sm font-semibold text-cream/40">
-                  06
-                </span>
-                <div>
-                  <p className="font-semibold">United States &amp; United Kingdom</p>
-                  <p className="text-xs text-cream/55">
-                    Remote delivery &amp; support
-                  </p>
-                </div>
-              </div>
-              <span aria-hidden>🌐</span>
-            </li>
           </ul>
         </div>
       </section>
 
-      {/* Testimonials */}
-      <section className="container-page pb-20 sm:pb-24">
-        <SectionHeading
-          eyebrow="Client feedback"
-          title="Trusted by business owners"
-          align="center"
-        />
-        <div className="mt-12 grid gap-5 md:grid-cols-3">
-          {testimonials.map((item) => (
-            <figure
-              key={item.name}
-              data-reveal
-              className="flex flex-col justify-between rounded-[1.5rem] bg-white p-6 ring-1 ring-ink/5"
-            >
-              <div>
-                <div className="flex gap-0.5 text-amber">
-                  {Array.from({ length: 5 }).map((_, index) => (
-                    <span key={index} className="text-amber drop-shadow-[0_1px_2px_rgba(255,196,77,0.6)]">
-                      <StarIcon />
-                    </span>
-                  ))}
-                </div>
-                <blockquote className="mt-4 text-sm leading-6 text-ink-soft">
-                  “{item.quote}”
-                </blockquote>
-              </div>
-              <figcaption className="mt-6 flex items-center gap-3">
-                <span className="grid size-9 place-items-center rounded-full bg-mint font-semibold">
-                  {item.name.charAt(0)}
-                </span>
-                <div>
-                  <p className="text-sm font-semibold">{item.name}</p>
-                  <p className="text-xs text-ink-soft">{item.role}</p>
-                </div>
-              </figcaption>
-            </figure>
-          ))}
-        </div>
-      </section>
-
-      {/* FAQ */}
-      <section className="container-page pb-20 sm:pb-24">
-        <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+      {/* ---------- FAQ ---------- */}
+      <section className="bg-white py-20 sm:py-24">
+        <div className="container-page grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
           <SectionHeading
             eyebrow="FAQ"
-            title="Questions, answered"
+            title="Questions, Answered"
             intro="Still unsure about something? Message us on WhatsApp and we will reply personally."
           />
           <div className="divide-y divide-ink/10 border-y border-ink/10">
             {faqs.map((faq) => (
               <details key={faq.q} className="group py-5">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-base font-medium sm:text-lg">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-base font-bold sm:text-lg">
                   {faq.q}
-                  <span className="grid size-8 shrink-0 place-items-center rounded-full border border-ink/15 transition-transform duration-200 group-open:rotate-45">
+                  <span className="grid size-8 shrink-0 place-items-center rounded-full border border-brand text-brand transition-transform duration-200 group-open:rotate-45">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden>
                       <path
                         d="M12 5v14M5 12h14"
@@ -510,9 +618,7 @@ export default function HomePage() {
                     </svg>
                   </span>
                 </summary>
-                <p className="mt-3 max-w-xl text-sm leading-7 text-ink-soft">
-                  {faq.a}
-                </p>
+                <p className="mt-3 max-w-xl text-sm leading-7 text-ink-soft">{faq.a}</p>
               </details>
             ))}
           </div>
