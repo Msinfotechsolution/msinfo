@@ -8,9 +8,9 @@ export const site = {
     "Website & mobile app development, CCTV installation, server setup and management — serving Tirupur, Coimbatore, Vellakovil, Erode, Kangayam, and clients in the US & UK.",
   url: "https://www.msinfotechsolution.com",
   email: "hello@msinfotechsolution.com",
-  phone: "+91 98765 43210",
-  phoneHref: "tel:+919876543210",
-  whatsapp: "919876543210",
+  phone: "+91 63791 38533",
+  phoneHref: "tel:+916379138533",
+  whatsapp: "916379138533",
   address: {
     street: "16/20 Perichipalayam, Thandampalayam (PO)",
     city: "Erode",

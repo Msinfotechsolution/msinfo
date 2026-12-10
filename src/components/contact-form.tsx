@@ -133,7 +133,7 @@ export function ContactForm() {
             name="phone"
             value={values.phone}
             onChange={(event) => update("phone", event.target.value)}
-            placeholder="+91 98765 43210"
+            placeholder="+91 63791 38533"
             autoComplete="tel"
             required
             className={inputClass}
