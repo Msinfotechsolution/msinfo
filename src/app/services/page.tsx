@@ -13,7 +13,20 @@ import { appCapabilities, serviceAreas, services, site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Services — IT Support, App & Web Development, CCTV, Servers & AMC",
   description:
-    "Mobile apps (Android, iOS, Flutter), websites, custom software, desktop & laptop support, network & firewall setup, Microsoft 365, antivirus & backup, CCTV, servers and AMC plans across Tamil Nadu (All Areas) and US & UK.",
+    "Mobile apps (Android, iOS, Flutter), websites, custom software, ERP support, desktop & laptop support, network & firewall setup, Microsoft 365, antivirus & backup, CCTV, servers and AMC plans in Erode, Tirupur, Coimbatore, Kangeyam, Vellakovil and across Tamil Nadu — plus remote delivery for US & UK clients.",
+  keywords: [
+    "IT services Erode",
+    "IT services Tirupur",
+    "IT services Coimbatore",
+    "mobile app development Tamil Nadu",
+    "website development Tamil Nadu",
+    "CCTV installation Tamil Nadu",
+    "server management Tamil Nadu",
+    "AMC support Erode",
+    "network firewall setup Coimbatore",
+    "ERP dashboards online offline sync",
+    "IT support UK",
+  ],
   alternates: { canonical: "/services" },
 };
 

@@ -5,16 +5,16 @@ import { breadcrumbJsonLd } from "@/lib/json-ld";
 import { projects, site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Projects — Websites, Apps, CCTV & Server Work",
+  title: "Projects — Websites, Apps, ERP Dashboards & Online-Offline Sync",
   description:
-    "Selected projects by MS Infotech Solution: business websites, mobile apps, CCTV surveillance networks and managed server migrations for clients in Tamil Nadu, the US and the UK.",
+    "Real projects by MS Infotech Solution: lab testing portals, matrimony platforms, ERP support with dashboards, mobile apps and online/offline sync systems for clients in Tamil Nadu, the US and the UK.",
   alternates: { canonical: "/projects" },
 };
 
 const categoryTone: Record<string, string> = {
   "Web Application": "bg-mint text-ink",
   "Mobile App": "bg-lav text-ink",
-  CCTV: "bg-amber text-ink",
+  "ERP & Dashboard": "bg-amber text-ink",
   "Server Management": "bg-ink text-cream",
 };
 
@@ -34,10 +34,28 @@ export default function ProjectsPage() {
             Real projects, built for real businesses.
           </h1>
           <p className="mt-6 text-lg leading-8 text-ink-soft">
-            From garment exporters in Tirupur to logistics teams in Coimbatore
-            and clients overseas — here is a selection of what we have designed,
-            built and installed.
+            Live platforms, mobile apps, ERP support and dashboards that solve
+            real business problems — including online/offline sync systems for
+            teams that work without constant internet. A selection of what we
+            have designed, built and installed for clients in Tamil Nadu and
+            overseas.
           </p>
+          <ul className="mt-6 flex flex-wrap gap-2">
+            {[
+              "Mobile Apps",
+              "ERP Support",
+              "Real Problem Dashboards",
+              "Online-Offline Sync",
+              "Web Platforms",
+            ].map((item) => (
+              <li
+                key={item}
+                className="rounded-full bg-cream-2 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-ink-soft"
+              >
+                {item}
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

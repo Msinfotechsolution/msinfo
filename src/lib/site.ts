@@ -6,7 +6,7 @@ export const site = {
     "MS Infotech Solution is a full-service IT company delivering mobile apps (Android, iOS & Flutter), websites & custom software, desktop & laptop support, network & firewall setup, CCTV installation, server management and AMC plans across Tamil Nadu (All Areas) and clients in the US & UK.",
   shortDescription:
     "Mobile apps, websites, custom software, IT support, networking, CCTV, servers & AMC plans — serving Erode, Tirupur, Coimbatore, Tamil Nadu (All Areas), and clients in the US & UK.",
-  url: "https://www.msinfotechsolution.com",
+  url: "https://msinfotechsolution.com",
   email: "msinfotecherode@gmail.com",
   phone: "+91 63791 38533",
   phoneHref: "tel:+916379138533",
@@ -224,43 +224,43 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    title: "Textile ERP Dashboard",
+    title: "Krishi Analytical Lab",
     category: "Web Application",
     summary:
-      "Order, stock and production tracking dashboard for a Tirupur garment exporter, replacing spreadsheets with live reporting.",
-    image: "/images/hero-devices.jpg",
-    imageAlt: "Dashboard shown on laptop and phone",
-    tags: ["Next.js", "ERP", "Dashboard"],
+      "Certificate of Analysis portal for a Kangeyam agro & food testing lab — water, vegetable oil, ghee, animal feed and rice bran samples tracked from intake to a fast, digital COA report.",
+    image: "/images/hero-dashboard.jpg",
+    imageAlt: "Laboratory test report dashboard shown on a laptop screen",
+    tags: ["Web Portal", "COA Reports", "Dashboard", "Lab Testing"],
     tone: "mint",
   },
   {
-    title: "Delivery Partner App",
+    title: "Diya Matrimony",
     category: "Mobile App",
     summary:
-      "Android delivery app with live order assignment, route tracking and proof of delivery for a Coimbatore logistics team.",
+      "Privacy-first matchmaking platform with verified bride & groom profiles filtered by community, education, career and family values — web plus mobile app delivery.",
     image: "/images/mobile-app.jpg",
-    imageAlt: "Mobile delivery app on two phones",
-    tags: ["Flutter", "Android", "Maps"],
+    imageAlt: "Matchmaking profile screens shown on two smartphones",
+    tags: ["Mobile App", "Web Platform", "Verified Profiles"],
     tone: "lav",
   },
   {
-    title: "Factory CCTV Network",
-    category: "CCTV",
+    title: "Ungalkalyanam",
+    category: "Web Application",
     summary:
-      "24-camera HD surveillance across two factory floors with remote monitoring and 30-day footage retention.",
-    image: "/images/cctv.jpg",
-    imageAlt: "Security camera mounted on a wall",
-    tags: ["IP Cameras", "NVR", "Remote View"],
+      "Matrimony platform with verified profiles, secure in-app conversations and meaningful matches — built to stay fast and simple on mobile networks.",
+    image: "/images/web-design.jpg",
+    imageAlt: "Matrimony website displayed on a laptop and phone",
+    tags: ["Matrimony", "Web App", "Secure Chat"],
     tone: "amber",
   },
   {
-    title: "Cloud Server Migration",
-    category: "Server Management",
+    title: "Shriee Laxmi Group ERP",
+    category: "ERP & Dashboard",
     summary:
-      "Migrated an accounting firm's legacy server to a managed cloud setup with automated backups and zero downtime.",
-    image: "/images/servers.jpg",
-    imageAlt: "Server racks in a data centre",
-    tags: ["Linux", "Cloud", "Backups"],
+      "Real business problem solved: depots, godowns and transport fleets across Kangeyam & Tiruchirappalli run on an ERP with dashboards for stock, orders and billing — with online/offline sync so entries made without internet sync up automatically.",
+    image: "/images/hero-devices.jpg",
+    imageAlt: "ERP stock and billing dashboard on laptop and phone",
+    tags: ["ERP Support", "Dashboard", "Online-Offline Sync", "Transport & Godown"],
     tone: "mint",
   },
 ];
