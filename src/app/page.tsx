@@ -15,12 +15,13 @@ import {
   services,
   site,
   testimonials,
+  whyHighlights,
 } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Web, App, CCTV & Server Solutions in Tirupur & Coimbatore",
+  title: "IT Solutions, App & Web Development, CCTV & Servers in Erode & Tamil Nadu",
   description:
-    "MS Infotech Solution builds mobile apps and websites, installs and repairs CCTV, and sets up and manages servers for businesses in Tirupur, Coimbatore, Vellakovil, Erode and Kangayam.",
+    "MS Infotech Solution is your complete IT partner for home and business: mobile apps, websites, desktop & laptop support, network & firewall setup, CCTV, servers and AMC plans across Erode, Tirupur, Coimbatore and all of Tamil Nadu.",
   alternates: { canonical: "/" },
 };
 
@@ -36,9 +37,9 @@ const aboutFeatures = [
 ];
 
 const aboutPoints = [
-  "One team for design, development, CCTV and servers",
-  "On-site engineers in Tirupur, Coimbatore, Vellakovil, Erode & Kangayam",
-  "Fixed quotes and clear timelines before work starts",
+  "One partner for apps, web, IT support, networking, CCTV & servers",
+  "On-site engineers in Erode, Tirupur, Coimbatore, Vellakovil, Kangayam & across Tamil Nadu",
+  "Affordable AMC plans, fixed quotes and quick response",
 ];
 
 const whyFeatures = [
@@ -119,6 +120,36 @@ function ServiceBadge({ slug }: { slug: string }) {
       <svg {...common}>
         <path d="M3 8.5 14 5v9L3 10.5v-2Z" />
         <path d="M14 9.5 20 6v12l-6-3.5" />
+      </svg>
+    );
+  }
+  if (slug === "desktop-laptop-printer-support") {
+    return (
+      <svg {...common}>
+        <rect x="3" y="4" width="18" height="12" rx="1.5" />
+        <path d="M8 20h8M12 16v4" />
+      </svg>
+    );
+  }
+  if (slug === "network-wifi-firewall") {
+    return (
+      <svg {...common}>
+        <path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01" />
+      </svg>
+    );
+  }
+  if (slug === "antivirus-backup-security") {
+    return (
+      <svg {...common}>
+        <path d="m12 3 7 3v5c0 4.4-3 8.3-7 9.5C8 19.3 5 15.4 5 11V6l7-3Z" />
+        <path d="m9.5 12 2 2 3.5-4" />
+      </svg>
+    );
+  }
+  if (slug === "annual-maintenance-contract") {
+    return (
+      <svg {...common}>
+        <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.7-3.7a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9l-3.7 3.7Z" />
       </svg>
     );
   }
@@ -214,18 +245,17 @@ export default function HomePage() {
         <div className="container-page relative pb-28 pt-12 sm:pt-20 lg:pb-36 lg:pt-24">
           <div data-reveal className="max-w-2xl">
             <p className="inline-flex items-center gap-2 bg-white/10 px-3.5 py-2 text-[11px] font-bold uppercase tracking-[0.24em] text-amber backdrop-blur sm:text-xs">
-              <span aria-hidden className="text-brand">––</span> IT Software Solution · Tirupur
+              <span aria-hidden className="text-brand">––</span> IT Solutions · App Development · Tamil Nadu
             </p>
             <h1 className="mt-6 font-display text-[2.6rem] font-extrabold uppercase leading-[1.05] tracking-tight text-balance-tight sm:text-6xl lg:text-[4.4rem]">
-              Websites, Apps,
+              Your Complete
               <br />
-              CCTV <span className="bg-gradient-to-r from-brand to-amber bg-clip-text text-transparent">&amp; Servers</span>
+              IT Partner <span className="bg-gradient-to-r from-brand to-amber bg-clip-text text-transparent">&amp; App Studio</span>
             </h1>
             <p className="mt-6 max-w-xl text-base leading-7 text-cream/70 sm:text-lg sm:leading-8">
-              {site.name} designs and builds mobile apps and websites,
-              installs CCTV and manages the servers your business runs on —
-              on-site across Tirupur, Coimbatore, Vellakovil, Erode and
-              Kangayam.
+              {site.name} delivers mobile apps, websites &amp; custom software,
+              desktop &amp; network support, firewalls, CCTV, servers and AMC
+              plans for home &amp; business across Tamil Nadu (All Areas).
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
               <ButtonLink href="/services" variant="light" className="px-7 shadow-[0_14px_30px_-10px_rgba(255,106,0,0.65)]">
@@ -467,7 +497,23 @@ export default function HomePage() {
               intro="One accountable team for your website, app, cameras and servers — so nothing falls between vendors when something goes wrong."
             />
 
-            <div className="mt-10 space-y-4">
+            <div className="mt-8 grid gap-3 sm:grid-cols-2">
+              {whyHighlights.map((item) => (
+                <div
+                  key={item.title}
+                  className="border border-ink/10 bg-white px-4 py-3.5"
+                >
+                  <p className="font-display text-sm font-bold text-ink">
+                    {item.title}
+                  </p>
+                  <p className="mt-1 text-xs leading-5 text-ink-soft">
+                    {item.detail}
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-6 space-y-4">
               {whyFeatures.map((feature) => (
                 <Link
                   key={feature.title}
@@ -621,8 +667,8 @@ export default function HomePage() {
           <div data-reveal>
             <SectionHeading
               eyebrow="Where We Work"
-              title="Local to Tirupur. On-site across western Tamil Nadu."
-              intro="Our engineers reach you on-site in under an hour across Tirupur, Coimbatore, Vellakovil, Erode and Kangayam. Web, app and server projects are delivered remotely anywhere."
+              title="Based in Erode. On-site across Tamil Nadu."
+              intro="From our office in Thandampalayam, Sivagiri (Via), Erode, our engineers serve homes and businesses across Erode, Tirupur, Coimbatore, Vellakovil, Kangayam and all areas of Tamil Nadu. Web, app and server projects are delivered remotely anywhere."
             />
             <div className="mt-8 flex flex-wrap gap-3">
               <ButtonLink href="/contact">Book an On-Site Visit</ButtonLink>
@@ -631,6 +677,14 @@ export default function HomePage() {
                 className="inline-flex items-center border border-ink/25 px-6 py-3.5 text-sm font-semibold uppercase tracking-wide transition-colors hover:bg-ink/5"
               >
                 Call {site.phone}
+              </a>
+              <a
+                href={site.mapsUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center border border-ink/25 px-6 py-3.5 text-sm font-semibold uppercase tracking-wide transition-colors hover:bg-ink/5"
+              >
+                Office Location
               </a>
             </div>
           </div>

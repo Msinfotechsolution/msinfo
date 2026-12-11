@@ -7,12 +7,13 @@ import {
   Eyebrow,
   SectionHeading,
 } from "@/components/ui";
-import { serviceAreas, services, site } from "@/lib/site";
+import { breadcrumbJsonLd } from "@/lib/json-ld";
+import { appCapabilities, serviceAreas, services, site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Services — Website, App, CCTV & Server Solutions",
+  title: "Services — IT Support, App & Web Development, CCTV, Servers & AMC",
   description:
-    "Mobile app development, responsive website development, CCTV installation and repair, and server setup and management. MS Infotech Solution serves Tirupur, Coimbatore, Vellakovil, Erode, Kangayam and the US & UK.",
+    "Mobile apps (Android, iOS, Flutter), websites, custom software, desktop & laptop support, network & firewall setup, Microsoft 365, antivirus & backup, CCTV, servers and AMC plans across Tamil Nadu (All Areas) and US & UK.",
   alternates: { canonical: "/services" },
 };
 
@@ -47,17 +48,23 @@ export default function ServicesPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(servicesJsonLd) }}
       />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(breadcrumbJsonLd("Services", "/services")),
+        }}
+      />
 
       <section className="container-page pt-12 pb-14 sm:pt-16">
         <div className="max-w-3xl">
           <Eyebrow>Our services</Eyebrow>
           <h1 className="mt-6 font-display text-4xl font-semibold leading-[1.05] tracking-[-0.03em] sm:text-5xl lg:text-6xl">
-            Everything your business needs to run on the internet.
+            Complete IT solutions, apps &amp; infrastructure for home and business.
           </h1>
           <p className="mt-6 text-lg leading-8 text-ink-soft">
-            We design and build mobile apps and websites, secure your premises
-            with CCTV, and set up and manage the servers behind it all. One
-            team, one point of contact, one standard of quality.
+            From mobile apps, websites and custom software to desktops, laptops,
+            printers, networks, firewalls, antivirus, backups, CCTV, servers and
+            AMC plans — one accountable team, one point of contact.
           </p>
         </div>
       </section>
@@ -136,12 +143,38 @@ export default function ServicesPage() {
         ))}
       </div>
 
+      <section className="container-page pb-16 sm:pb-20">
+        <div className="rounded-[2rem] bg-ink p-7 text-cream sm:rounded-[2.75rem] sm:p-12">
+          <SectionHeading
+            eyebrow="App & software studio"
+            title="Turning your ideas into powerful apps — from concept to launch"
+            intro="Android + iOS + Web | All Types of Apps built with modern engineering, clean UI/UX design and scalable backend APIs."
+            dark
+          />
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {appCapabilities.map((item) => (
+              <div
+                key={item.title}
+                className="rounded-2xl bg-night-2 p-5 ring-1 ring-white/10"
+              >
+                <p className="font-display font-semibold text-amber">
+                  {item.title}
+                </p>
+                <p className="mt-2 text-sm leading-6 text-cream/70">
+                  {item.detail}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section className="container-page pb-20 sm:pb-24">
         <div className="rounded-[2rem] bg-white p-7 ring-1 ring-ink/5 sm:rounded-[2.75rem] sm:p-12">
           <SectionHeading
             eyebrow="Service coverage"
-            title="On-site support across western Tamil Nadu"
-            intro="CCTV installation, repair and server hardware work needs an engineer on the ground. Here is where we reach you quickly."
+            title="On-site support across Tamil Nadu (All Areas)"
+            intro="Desktop, printer, network, CCTV installation/repair and server hardware work gets an engineer on the ground quickly across western Tamil Nadu and all areas of the state."
           />
           <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {serviceAreas.map((area) => (

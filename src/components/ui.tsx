@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { site } from "@/lib/site";
 
 export function Eyebrow({
   children,
@@ -173,7 +174,7 @@ export function CTASection() {
               Get a free quote
             </ButtonLink>
             <a
-              href="https://wa.me/916379138533"
+              href={`https://wa.me/${site.whatsapp}`}
               className="inline-flex items-center justify-center gap-2 border border-cream/30 px-6 py-3.5 text-sm font-semibold uppercase tracking-wide text-cream transition-colors hover:bg-cream/10"
             >
               WhatsApp us

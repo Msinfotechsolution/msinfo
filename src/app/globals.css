@@ -138,6 +138,14 @@
   animation: scrim-in 0.2s ease-out;
 }
 
+/* Netlify injects its "Powered by Netlify" badge iframe from the edge on Free
+   plan projects. Hiding it here is a fallback — the badge can also be turned
+   off in Netlify: Project configuration > General > Powered by Netlify badge. */
+#nl-badge-frame,
+#nl-badge-label {
+  display: none !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

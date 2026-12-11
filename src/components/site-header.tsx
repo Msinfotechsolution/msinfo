@@ -58,7 +58,7 @@ export function SiteHeader() {
               {site.email}
             </a>
             <div className="flex items-center gap-5">
-              <span className="hidden md:inline">Tirupur · Tamil Nadu</span>
+              <span className="hidden md:inline">Erode · Tamil Nadu (All Areas)</span>
               <a href={site.phoneHref} className="inline-flex items-center gap-1.5 font-medium text-cream transition-colors hover:text-amber">
                 <PhoneIcon />
                 {site.phone}
@@ -201,7 +201,7 @@ export function SiteHeader() {
                 {site.phone}
               </a>
               <p className="pt-2 text-center text-sm leading-6 text-cream/55">
-                Serving Tirupur, Coimbatore, Vellakovil, Erode and Kangayam.
+                Serving Erode, Tirupur, Coimbatore, Vellakovil, Kangayam &amp; Tamil Nadu (All Areas).
               </p>
             </div>
           </div>

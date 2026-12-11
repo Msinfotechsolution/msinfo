@@ -2,18 +2,25 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { ContactForm } from "@/components/contact-form";
 import { Eyebrow } from "@/components/ui";
+import { breadcrumbJsonLd } from "@/lib/json-ld";
 import { serviceAreas, site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Contact — Request a Quote in Tirupur & Coimbatore",
+  title: "Contact — Request a Quote in Erode, Tirupur & Tamil Nadu",
   description:
-    "Contact MS Infotech Solution for website and mobile app development, CCTV installation or repair, and server setup and management. Call, WhatsApp or email us — we serve Tamil Nadu, the US and the UK.",
+    "Contact MS Infotech Solution (+91 63791 38533 / msinfotecherode@gmail.com) in Thandampalayam, Sivagiri (Via), Erode for mobile app & website development, IT support, networking, CCTV, servers and AMC across Tamil Nadu, the US and the UK.",
   alternates: { canonical: "/contact" },
 };
 
 export default function ContactPage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(breadcrumbJsonLd("Contact", "/contact")),
+        }}
+      />
       <section className="container-page pt-12 pb-16 sm:pt-16">
         <div className="max-w-2xl">
           <Eyebrow>Contact us</Eyebrow>
@@ -99,7 +106,8 @@ export default function ContactPage() {
                 On-site service areas
               </h2>
               <p className="mt-2 text-sm leading-6 text-ink-soft">
-                CCTV installation, repair and server hardware support:
+                On-site IT support, desktop/network setup, CCTV installation &amp;
+                repair, and AMC across Tamil Nadu:
               </p>
               <div className="mt-4 flex flex-wrap gap-2">
                 {serviceAreas.map((area) => (

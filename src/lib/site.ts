@@ -1,24 +1,24 @@
 export const site = {
   name: "MS Infotech Solution",
   legalName: "MS Infotech Solution",
-  tagline: "Mobile apps, websites, CCTV and server solutions",
+  tagline: "Your Complete IT Partner for Home & Business",
   description:
-    "MS Infotech Solution is a professional IT company delivering mobile app and website development, CCTV installation and repair, server setup and server management for businesses in Tirupur, Coimbatore, Vellakovil, Erode, Kangayam and across the US & UK.",
+    "MS Infotech Solution is a full-service IT company delivering mobile apps (Android, iOS & Flutter), websites & custom software, desktop & laptop support, network & firewall setup, CCTV installation, server management and AMC plans across Tamil Nadu (All Areas) and clients in the US & UK.",
   shortDescription:
-    "Website & mobile app development, CCTV installation, server setup and management — serving Tirupur, Coimbatore, Vellakovil, Erode, Kangayam, and clients in the US & UK.",
+    "Mobile apps, websites, custom software, IT support, networking, CCTV, servers & AMC plans — serving Erode, Tirupur, Coimbatore, Tamil Nadu (All Areas), and clients in the US & UK.",
   url: "https://www.msinfotechsolution.com",
-  email: "hello@msinfotechsolution.com",
+  email: "msinfotecherode@gmail.com",
   phone: "+91 63791 38533",
   phoneHref: "tel:+916379138533",
   whatsapp: "916379138533",
   address: {
-    street: "16/20 Perichipalayam, Thandampalayam (PO)",
+    street: "16/20 Perichipalayam, Thandampalayam (PO), Sivagiri (Via)",
     city: "Erode",
     region: "Tamil Nadu",
     postalCode: "638109",
     country: "IN",
   },
-  mapsUrl: "https://maps.app.goo.gl/ykSSnL1wN7XvrHmG6",
+  mapsUrl: "https://share.google/CFBA1rFGzM6gjxUfP",
   hours: "Mon–Sat, 9:30 AM – 7:00 PM IST",
   foundingYear: 2016,
   socials: {
@@ -43,32 +43,32 @@ export const services: Service[] = [
   {
     slug: "mobile-app-development",
     title: "Mobile App Development",
-    short: "Android & iOS apps built to convert",
+    short: "Android, iOS & cross-platform apps",
     description:
-      "Custom mobile apps for Android and iOS, from first concept to Play Store and App Store launch. Built with Flutter and React Native so one codebase gives you a fast, polished app on both platforms.",
+      "Custom Android, iOS, business, e-commerce, social & chat, location-based and game apps from concept to launch. Built with Flutter and React Native so one codebase delivers fast, polished performance everywhere.",
     image: "/images/mobile-app.jpg",
     imageAlt: "Two smartphones showing a modern mobile app interface",
     features: [
-      "Android & iOS from one codebase",
-      "Clean, intuitive UI/UX design",
-      "Play Store & App Store deployment",
-      "Maintenance and version updates",
+      "Android & iOS (Flutter / React Native)",
+      "Business, E-Commerce & Social/Chat apps",
+      "Location-based & Game development",
+      "UI/UX design, APIs & Store launch",
     ],
     tone: "lav",
   },
   {
     slug: "website-development",
-    title: "Website Development",
-    short: "Fast, mobile-first business websites",
+    title: "Website & Custom Software",
+    short: "Web apps, e-commerce, APIs & UI/UX",
     description:
-      "Responsive business websites and e-commerce stores engineered for speed, security and Google search. Every site is mobile-first, SEO-ready and easy for your team to update.",
+      "Responsive business websites, modern web applications, custom software and scalable API & backend services engineered for speed, security and Google search — tailored to your unique workflow.",
     image: "/images/web-design.jpg",
     imageAlt: "Laptop and phone showing a responsive website design",
     features: [
-      "Mobile-first responsive design",
-      "SEO-optimised structure and speed",
+      "Responsive web apps & UI/UX design",
+      "Custom software & API / backend services",
       "E-commerce and payment integration",
-      "Domain, hosting and SSL setup",
+      "SEO-ready structure, domain & SSL",
     ],
     tone: "amber",
   },
@@ -77,7 +77,7 @@ export const services: Service[] = [
     title: "CCTV Installation & Repair",
     short: "Watch your business, day and night",
     description:
-      "CCTV camera installation and repair for shops, factories, schools and homes. HD IP cameras, remote mobile viewing, DVR/NVR configuration and quick on-site service across western Tamil Nadu.",
+      "CCTV camera installation and repair for shops, factories, schools and homes. HD IP cameras, remote mobile viewing, DVR/NVR configuration and quick on-site service across Tamil Nadu.",
     image: "/images/cctv.jpg",
     imageAlt: "Modern security camera installed on a building wall",
     features: [
@@ -91,27 +91,126 @@ export const services: Service[] = [
   {
     slug: "server-setup-management",
     title: "Server Setup & Management",
-    short: "Reliable infrastructure that stays up",
+    short: "Windows & Linux infrastructure that stays up",
     description:
-      "Server setup, migration and day-to-day management for growing businesses. Linux and Windows servers, cloud instances, backups, security hardening and 24/7 monitoring so your systems keep running.",
+      "Windows Server and Linux installation, updates, migration and day-to-day management for growing businesses. Cloud and on-premise hosting, automated backups, security hardening and 24/7 monitoring.",
     image: "/images/servers.jpg",
     imageAlt: "Modern server room with neatly arranged server racks",
     features: [
-      "Linux & Windows server setup",
+      "Windows Server & Linux setup",
       "Cloud and on-premise hosting",
-      "Backups, security and monitoring",
+      "Updates, monitoring and maintenance",
       "Email and file server management",
+    ],
+    tone: "ink",
+  },
+  {
+    slug: "desktop-laptop-printer-support",
+    title: "Desktop, Laptop & Hardware Support",
+    short: "Repair, printers & Microsoft 365 setup",
+    description:
+      "Complete IT support for homes and offices: desktop and laptop troubleshooting, repair and performance optimization, printer and hardware driver support, plus Microsoft 365 & Windows installation and user support.",
+    image: "/images/it-support.jpg",
+    imageAlt: "Modern office workstation with desktop monitor, laptop and wireless printer",
+    features: [
+      "Desktop & laptop repair and optimization",
+      "Printer & hardware driver support",
+      "Microsoft 365 & Windows support",
+      "On-site troubleshooting for home & office",
+    ],
+    tone: "amber",
+  },
+  {
+    slug: "network-wifi-firewall",
+    title: "Network, Wi-Fi & Firewall Setup",
+    short: "Secure networks & IT infrastructure",
+    description:
+      "Complete IT infrastructure planning and setup for offices, factories and institutions — reliable wired & Wi-Fi networks, structured cabling, and proper firewall configuration to keep your business connected and secure.",
+    image: "/images/network-firewall.jpg",
+    imageAlt: "Enterprise network switch, firewall appliance and wireless access point",
+    features: [
+      "Secure Network & Wi-Fi installation",
+      "Firewall configuration & support",
+      "Complete IT infrastructure planning",
+      "Router, switch & structured cabling",
+    ],
+    tone: "mint",
+  },
+  {
+    slug: "antivirus-backup-security",
+    title: "Antivirus, Security & Backup",
+    short: "Endpoint protection & data backups",
+    description:
+      "Protect business computers, servers and critical files with enterprise antivirus / endpoint security against viruses, malware and online threats, backed by regular automated backup and data protection plans.",
+    image: "/images/cybersecurity-backup.jpg",
+    imageAlt: "3D security shield and cloud data backup illustration on studio pedestal",
+    features: [
+      "Antivirus & endpoint threat protection",
+      "Automated backup & data recovery",
+      "Malware & ransomware prevention",
+      "Scheduled cloud & local backups",
+    ],
+    tone: "lav",
+  },
+  {
+    slug: "annual-maintenance-contract",
+    title: "Annual Maintenance Contract (AMC)",
+    short: "Affordable continuous IT & hardware care",
+    description:
+      "Cost-effective Annual Maintenance Contract (AMC) plans for continuous IT support — preventive checkups, quick on-site response, desktop/network/server care and priority support so your operations never stall.",
+    image: "/images/amc-support.jpg",
+    imageAlt: "IT support engineer inspecting office workstations and servers with a tablet",
+    features: [
+      "Cost-effective AMC plans",
+      "Priority on-site & remote support",
+      "Quick response & preventive checks",
+      "Covers PCs, printers, network & servers",
     ],
     tone: "ink",
   },
 ];
 
+export const appCapabilities = [
+  {
+    title: "Android & iOS Apps",
+    detail: "Custom Android & high-performance iOS apps built for your business.",
+  },
+  {
+    title: "Cross-Platform (Flutter / React Native)",
+    detail: "Build once, run everywhere with native speed and smooth UI.",
+  },
+  {
+    title: "Business & E-Commerce Apps",
+    detail: "Work smarter and sell online with order, billing and catalog apps.",
+  },
+  {
+    title: "Social, Chat & Location Apps",
+    detail: "Real-time chat, community feeds, GPS tracking and map discovery.",
+  },
+  {
+    title: "Game Development",
+    detail: "Engaging mobile and cross-platform games from concept to launch.",
+  },
+  {
+    title: "Web Apps, APIs & Custom Software",
+    detail: "Responsive web solutions, scalable backend APIs and clean UI/UX design.",
+  },
+];
+
+export const whyHighlights = [
+  { title: "On-site Support", detail: "Engineers at your doorstep across Tamil Nadu" },
+  { title: "Quick Response", detail: "Fast turnaround via phone, WhatsApp & remote" },
+  { title: "Professional Service", detail: "Reliable IT support, software & infrastructure" },
+  { title: "Affordable AMC Plans", detail: "Cost-effective annual maintenance for peace of mind" },
+];
+
 export const serviceAreas = [
+  { city: "Erode", note: "Head office — Thandampalayam, Sivagiri (Via)" },
   { city: "Tirupur", note: "On-site support & installations" },
-  { city: "Coimbatore", note: "Apps, websites & servers" },
-  { city: "Vellakovil", note: "CCTV & IT support" },
-  { city: "Erode", note: "Head office, web & app development" },
+  { city: "Coimbatore", note: "Apps, websites, IT & servers" },
+  { city: "Vellakovil", note: "CCTV, hardware & IT support" },
   { city: "Kangayam", note: "CCTV & on-site service" },
+  { city: "Tamil Nadu (All Areas)", note: "On-site & remote IT solutions" },
 ];
 
 export type Project = {
@@ -191,25 +290,25 @@ export const testimonials = [
 export const faqs = [
   {
     q: "Which areas do you serve?",
-    a: "We are based in Erode (Perichipalayam) and provide on-site IT services across Tirupur, Coimbatore, Vellakovil, Erode and Kangayam. Website, mobile app and server projects are delivered remotely to clients across India, the US and the UK.",
+    a: "We are based in Thandampalayam, Sivagiri (Via), Erode (638109) and provide on-site IT, CCTV, desktop/laptop, network and AMC support across Erode, Tirupur, Coimbatore, Vellakovil, Kangayam and all areas of Tamil Nadu. Website, mobile app and server projects are delivered remotely across India, the US and the UK.",
   },
   {
     q: "How long does a website or mobile app take?",
-    a: "A standard business website takes 2–4 weeks. Mobile apps typically take 4–10 weeks depending on features. You get a clear timeline and milestone plan before we start.",
+    a: "A standard business website takes 2–4 weeks. Custom Android, iOS or cross-platform (Flutter / React Native) mobile apps typically take 4–10 weeks depending on features. You get a clear timeline and milestone plan from concept to launch.",
   },
   {
-    q: "Do you repair existing CCTV systems?",
-    a: "Yes. We repair and upgrade existing cameras, DVRs and NVRs, fix recording and remote-viewing issues, and offer annual maintenance contracts.",
+    q: "Do you offer Annual Maintenance Contracts (AMC) and on-site IT support?",
+    a: "Yes. We offer affordable AMC plans for homes and businesses covering desktops, laptops, printers, Microsoft 365, Windows Server, Wi-Fi networks, firewalls, antivirus/endpoint security, backups and CCTV systems.",
   },
   {
-    q: "Do you provide support after launch?",
-    a: "Every project includes post-launch support. We also offer monthly maintenance plans covering updates, backups, security and monitoring.",
+    q: "Do you repair existing CCTV systems and provide post-launch support?",
+    a: "Yes. We repair and upgrade existing cameras, DVRs and NVRs, fix recording and remote-viewing issues, and provide continuous post-launch support and maintenance plans.",
   },
 ];
 
 export const stats = [
   { value: "10+", label: "Years in IT services" },
   { value: "250+", label: "Projects delivered" },
-  { value: "5", label: "Cities served on-site" },
-  { value: "24/7", label: "Server monitoring" },
+  { value: "TN", label: "All areas served" },
+  { value: "24/7", label: "Server & IT care" },
 ];

@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { ButtonLink, CTASection, Eyebrow, SectionHeading } from "@/components/ui";
+import { breadcrumbJsonLd } from "@/lib/json-ld";
 import { serviceAreas, site, stats } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "About Us — IT Company in Tirupur",
+  title: "About Us — IT Company in Erode & Tamil Nadu",
   description:
-    "MS Infotech Solution is a Tirupur-based IT company offering mobile app and website development, CCTV installation and repair, and server setup and management across Tamil Nadu and for clients in the US & UK.",
+    "MS Infotech Solution is an Erode-based IT company in Thandampalayam, Sivagiri offering mobile app & web development, IT support, networking, CCTV, servers and AMC across Tamil Nadu (All Areas) and for clients in the US & UK.",
   alternates: { canonical: "/about" },
 };
 
@@ -32,8 +33,8 @@ const values = [
 const timeline = [
   {
     year: "2016",
-    title: "Started in Tirupur",
-    text: "Began as a small web and IT support studio helping local garment and retail businesses get online.",
+    title: "Started IT & web solutions",
+    text: "Began as a hands-on web and IT support studio helping local businesses in Erode and Tirupur get online and stay connected.",
   },
   {
     year: "2019",
@@ -55,6 +56,12 @@ const timeline = [
 export default function AboutPage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(breadcrumbJsonLd("About Us", "/about")),
+        }}
+      />
       <section className="container-page pt-12 pb-16 sm:pt-16">
         <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
           <div>
@@ -63,11 +70,11 @@ export default function AboutPage() {
               A technology partner that picks up the phone.
             </h1>
             <p className="mt-6 text-lg leading-8 text-ink-soft">
-              We are a hands-on IT company based in Perichipalayam, Erode, working with shops,
+              We are a hands-on IT company based in Thandampalayam, Sivagiri (Via), Erode, working with homes, shops,
               factories, schools and growing companies since {site.foundingYear}.
-              Our work sits at the practical end of technology: websites that
-              load fast, apps people actually use, cameras that keep recording,
-              and servers that stay online.
+              Our work sits at the practical end of technology: websites and
+              mobile apps people love to use, reliable desktops, networks and
+              firewalls, cameras that keep recording, and servers that stay online.
             </p>
             <p className="mt-4 leading-7 text-ink-soft">
               Whether you need a new website, CCTV for your premises, or someone
@@ -85,7 +92,7 @@ export default function AboutPage() {
             <div className="overflow-hidden rounded-[2rem] shadow-[0_30px_80px_-45px_rgba(11,13,18,0.5)]">
               <Image
                 src="/images/team.jpg"
-                alt="The MS Infotech Solution team working together in their Tirupur office"
+                alt="The MS Infotech Solution team working together in the office"
                 width={1184}
                 height={880}
                 sizes="(max-width: 1024px) 90vw, 46vw"
@@ -186,7 +193,7 @@ export default function AboutPage() {
           <SectionHeading
             eyebrow="Coverage"
             title="Close to home, comfortable with distance"
-            intro="Walk-in support in Tirupur. On-site engineers across western Tamil Nadu. Remote delivery for clients in the US and UK."
+            intro="Head office in Thandampalayam, Sivagiri (Via), Erode. On-site engineers across Tamil Nadu (All Areas). Remote delivery for clients in the US and UK."
           />
           <div className="mt-8 flex flex-wrap gap-3">
             {serviceAreas.map((area) => (

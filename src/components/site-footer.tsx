@@ -12,9 +12,9 @@ export function SiteFooter() {
               <Image src="/images/logo.png" alt={site.name} width={677} height={581} className="h-12 w-auto" />
             </Link>
             <p className="mt-5 max-w-sm text-sm leading-6 text-cream/60">
-              Website and mobile app development, CCTV installation and repair,
-              server setup and management — serving Tirupur, Coimbatore,
-              Vellakovil, Erode and Kangayam.
+              Your complete IT partner for home &amp; business — mobile apps,
+              websites, IT support, networking, firewalls, CCTV, servers &amp;
+              AMC plans across Tamil Nadu (All Areas).
             </p>
             <a
               href={`https://wa.me/${site.whatsapp}`}
@@ -89,8 +89,7 @@ export function SiteFooter() {
             © 2026 {site.name}. All rights reserved.
           </p>
           <p>
-            Websites · Mobile Apps · CCTV · Servers — Tirupur · Coimbatore ·
-            Vellakovil · Erode · Kangayam
+            Apps · Web · IT Support · Networks · CCTV · Servers · AMC — Tamil Nadu (All Areas)
           </p>
         </div>
       </div>

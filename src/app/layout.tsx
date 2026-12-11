@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, Sora } from "next/font/google";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
@@ -21,27 +21,36 @@ const sora = Sora({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} | Web, App, CCTV & Server Solutions`,
+    default: `${site.name} | IT Solutions, App & Web Development, CCTV & Servers`,
     template: `%s | ${site.name}`,
   },
   description: site.description,
   keywords: [
     "MS Infotech Solution",
-    "website development Tirupur",
-    "mobile app development Coimbatore",
-    "CCTV installation Tirupur",
-    "CCTV repair Erode",
+    "MS Infotech Erode",
+    "IT support Erode",
+    "mobile app development Tamil Nadu",
+    "Flutter React Native app development",
+    "website development Erode Tirupur",
+    "desktop laptop repair Erode",
+    "network Wi-Fi firewall setup",
+    "Microsoft 365 Windows support",
+    "AMC IT maintenance Tamil Nadu",
+    "CCTV installation Erode Tirupur",
     "server setup Coimbatore",
-    "server management Tamil Nadu",
-    "IT company Vellakovil",
-    "web design Kangayam",
-    "software company Tirupur",
+    "antivirus endpoint security backup",
     "IT services US UK",
   ],
   authors: [{ name: site.name, url: site.url }],
   creator: site.name,
   publisher: site.name,
   alternates: { canonical: "/" },
+  manifest: "/manifest.webmanifest",
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "default",
+    title: site.name,
+  },
   openGraph: {
     type: "website",
     locale: "en_IN",
@@ -71,6 +80,13 @@ export const metadata: Metadata = {
   },
 };
 
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#faf7f2" },
+    { media: "(prefers-color-scheme: dark)", color: "#171614" },
+  ],
+};
+
 const localBusinessJsonLd = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
@@ -95,9 +111,11 @@ const localBusinessJsonLd = {
   },
   areaServed: [
     ...serviceAreas.map((area) => ({ "@type": "City", name: area.city })),
+    { "@type": "State", name: "Tamil Nadu" },
     { "@type": "Country", name: "United States" },
     { "@type": "Country", name: "United Kingdom" },
   ],
+  hasMap: site.mapsUrl,
   openingHoursSpecification: {
     "@type": "OpeningHoursSpecification",
     dayOfWeek: [
@@ -113,12 +131,16 @@ const localBusinessJsonLd = {
   },
   sameAs: Object.values(site.socials),
   knowsAbout: [
-    "Website Development",
-    "Mobile App Development",
-    "CCTV Installation",
-    "CCTV Repair",
-    "Server Setup",
-    "Server Management",
+    "Mobile App Development (Android, iOS, Flutter, React Native)",
+    "Website Development & Custom Software",
+    "Desktop, Laptop & Printer Support",
+    "Network, Wi-Fi & Firewall Setup",
+    "Server Installation & Maintenance",
+    "Microsoft 365 & Windows Support",
+    "Antivirus, Endpoint Security & Backup",
+    "Annual Maintenance Contract (AMC)",
+    "CCTV Installation & Repair",
+    "UI/UX Design & API Backend Services",
   ],
 };
 

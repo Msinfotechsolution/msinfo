@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { CTASection, Eyebrow, ButtonLink } from "@/components/ui";
+import { breadcrumbJsonLd } from "@/lib/json-ld";
 import { projects, site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -20,6 +21,12 @@ const categoryTone: Record<string, string> = {
 export default function ProjectsPage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(breadcrumbJsonLd("Projects", "/projects")),
+        }}
+      />
       <section className="container-page pt-12 pb-14 sm:pt-16">
         <div className="max-w-3xl">
           <Eyebrow>Our work</Eyebrow>
