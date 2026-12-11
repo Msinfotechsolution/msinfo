@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Sora } from "next/font/google";
+import Script from "next/script";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { ScrollReveal } from "@/components/scroll-reveal";
@@ -99,7 +100,6 @@ const localBusinessJsonLd = {
   telephone: site.phone,
   image: `${site.url}/images/og-cover.jpg`,
   logo: `${site.url}/images/og-cover.jpg`,
-  foundingDate: String(site.foundingYear),
   priceRange: "₹₹",
   address: {
     "@type": "PostalAddress",
@@ -172,6 +172,19 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
+        />
+        {/* Google Analytics 4 */}
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=G-0LKX5MRB01"
+          strategy="afterInteractive"
+        />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-0LKX5MRB01');`,
+          }}
         />
         <ScrollReveal />
         <SiteHeader />

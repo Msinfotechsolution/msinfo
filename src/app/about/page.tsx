@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { ButtonLink, CTASection, Eyebrow, SectionHeading } from "@/components/ui";
 import { breadcrumbJsonLd } from "@/lib/json-ld";
-import { serviceAreas, site, stats } from "@/lib/site";
+import { serviceAreas, stats } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "About Us — IT Company in Erode & Tamil Nadu",
@@ -30,29 +30,6 @@ const values = [
   },
 ];
 
-const timeline = [
-  {
-    year: "2016",
-    title: "Started IT & web solutions",
-    text: "Began as a hands-on web and IT support studio helping local businesses in Erode and Tirupur get online and stay connected.",
-  },
-  {
-    year: "2019",
-    title: "CCTV & on-site services",
-    text: "Expanded into surveillance installation and repair, with engineers serving Coimbatore and Erode.",
-  },
-  {
-    year: "2022",
-    title: "Mobile apps & servers",
-    text: "Added app development and managed server services, supporting clients with cloud migrations.",
-  },
-  {
-    year: "Today",
-    title: "Local roots, global clients",
-    text: "Serving businesses across western Tamil Nadu and delivering remote projects for clients in the US & UK.",
-  },
-];
-
 export default function AboutPage() {
   return (
     <>
@@ -71,7 +48,7 @@ export default function AboutPage() {
             </h1>
             <p className="mt-6 text-lg leading-8 text-ink-soft">
               We are a hands-on IT company based in Thandampalayam, Sivagiri (Via), Erode, working with homes, shops,
-              factories, schools and growing companies since {site.foundingYear}.
+              factories, schools and growing companies across Tamil Nadu.
               Our work sits at the practical end of technology: websites and
               mobile apps people love to use, reliable desktops, networks and
               firewalls, cameras that keep recording, and servers that stay online.
@@ -101,10 +78,10 @@ export default function AboutPage() {
             </div>
             <div className="absolute -bottom-6 left-6 rounded-2xl bg-mint px-5 py-4 shadow-xl">
               <p className="text-[11px] font-semibold uppercase tracking-wider text-ink/60">
-                Serving since
+                Head office
               </p>
               <p className="font-display text-2xl font-semibold">
-                {site.foundingYear}
+                Erode
               </p>
             </div>
           </div>
@@ -151,41 +128,6 @@ export default function AboutPage() {
             ))}
           </div>
         </div>
-      </section>
-
-      <section className="container-page pb-20 sm:pb-24">
-        <SectionHeading
-          eyebrow="Our journey"
-          title="Growing with our clients"
-          align="center"
-        />
-        <ol className="mx-auto mt-12 max-w-3xl">
-          {timeline.map((item) => (
-            <li
-              key={item.year}
-              data-reveal
-              className="relative flex gap-6 pb-10 last:pb-0 sm:gap-10"
-            >
-              <div className="flex flex-col items-center">
-                <span className="grid size-14 shrink-0 place-items-center rounded-full bg-ink font-display text-sm font-semibold text-cream">
-                  {item.year}
-                </span>
-                <span
-                  aria-hidden
-                  className="mt-2 w-px flex-1 bg-ink/10 last:hidden"
-                />
-              </div>
-              <div className="pb-2">
-                <h3 className="font-display text-lg font-semibold sm:text-xl">
-                  {item.title}
-                </h3>
-                <p className="mt-2 text-sm leading-7 text-ink-soft sm:text-base">
-                  {item.text}
-                </p>
-              </div>
-            </li>
-          ))}
-        </ol>
       </section>
 
       <section className="container-page pb-20 sm:pb-24">

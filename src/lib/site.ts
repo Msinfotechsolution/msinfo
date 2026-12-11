@@ -20,7 +20,6 @@ export const site = {
   },
   mapsUrl: "https://share.google/CFBA1rFGzM6gjxUfP",
   hours: "Mon–Sat, 9:30 AM – 7:00 PM IST",
-  foundingYear: 2016,
   socials: {
     linkedin: "https://www.linkedin.com/",
     instagram: "https://www.instagram.com/",
@@ -307,7 +306,7 @@ export const faqs = [
 ];
 
 export const stats = [
-  { value: "10+", label: "Years in IT services" },
+  { value: "5+", label: "Cities covered in Tamil Nadu" },
   { value: "250+", label: "Projects delivered" },
   { value: "TN", label: "All areas served" },
   { value: "24/7", label: "Server & IT care" },

@@ -233,7 +233,7 @@ export default function HomePage() {
           <div className="absolute -right-16 top-1/3 hidden size-[420px] translate-y-10 rounded-full border border-dashed border-amber/25 lg:block" />
           <div className="absolute -left-10 bottom-24 hidden size-24 rotate-12 border-2 border-amber/40 lg:block" />
           <div className="absolute right-[5%] top-10 hidden -skew-x-12 bg-brand px-3 py-1 text-[10px] font-bold uppercase tracking-[0.25em] text-white lg:block">
-            Est. {site.foundingYear}
+            Erode · TN
           </div>
           <div className="absolute right-6 top-24 hidden gap-1.5 lg:grid" aria-hidden>
             {Array.from({ length: 12 }).map((_, i) => (
@@ -356,9 +356,9 @@ export default function HomePage() {
               />
             </div>
             <div className="absolute -right-2 top-6 bg-ink px-4 py-3 text-cream shadow-xl sm:-right-5">
-              <p className="font-display text-lg font-bold text-amber">10+ Years</p>
+              <p className="font-display text-lg font-bold text-amber">One Team</p>
               <p className="text-[11px] uppercase tracking-wider text-cream/60">
-                Of Experience
+                End-to-End IT
               </p>
             </div>
           </div>
@@ -413,9 +413,6 @@ export default function HomePage() {
                 </span>
                 <span className="font-display text-sm font-bold leading-5">
                   Trusted IT Partner
-                  <span className="block text-xs font-medium text-ink-soft">
-                    Since {site.foundingYear}
-                  </span>
                 </span>
               </div>
               <ButtonLink href="/about" className="sm:ml-auto">

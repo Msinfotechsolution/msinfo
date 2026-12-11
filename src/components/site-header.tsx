@@ -73,15 +73,15 @@ export function SiteHeader() {
             href="/"
             onClick={close}
             aria-label={site.name}
-            className="relative -my-px flex shrink-0 items-center bg-white py-1.5 pl-3 pr-4 shadow-[6px_0_18px_rgba(0,0,0,0.35)] sm:pl-4 sm:pr-5"
+            className="relative -my-px flex shrink-0 items-center bg-white py-1 pl-2 pr-2 shadow-[6px_0_18px_rgba(0,0,0,0.35)] sm:pl-3 sm:pr-3"
           >
             <Image
-              src="/images/logo.png"
+              src="/icons/icon-512.png"
               alt={site.name}
-              width={677}
-              height={581}
+              width={512}
+              height={512}
               priority
-              className="h-9 w-auto sm:h-11"
+              className="size-11 sm:size-14"
             />
           </Link>
 
@@ -146,13 +146,13 @@ export function SiteHeader() {
             className="animate-drawer-in absolute inset-y-0 right-0 flex w-[86vw] max-w-sm flex-col overflow-y-auto bg-night text-cream shadow-2xl"
           >
             <div className="flex items-center justify-between gap-4 border-b border-white/10 px-5 py-4">
-              <span className="flex shrink-0 items-center bg-white px-3 py-1.5 shadow-md">
+              <span className="flex shrink-0 items-center bg-white px-1.5 py-1 shadow-md">
                 <Image
-                  src="/images/logo.png"
+                  src="/icons/icon-512.png"
                   alt={site.name}
-                  width={677}
-                  height={581}
-                  className="h-9 w-auto"
+                  width={512}
+                  height={512}
+                  className="size-11"
                 />
               </span>
               <button
